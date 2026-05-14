@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Авторизация — Тёмная тема</title>
+    <title>Авторизация — Светлая тема</title>
     <style>
         * {
             margin: 0;
@@ -13,7 +13,7 @@
 
         body {
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-            background: #0a0c10;
+            background: #eef2f5;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -22,36 +22,33 @@
             margin: 0;
         }
 
-        /* карточка по центру — минимализм */
+        /* карточка по центру — мягкая тень, светлый фон */
         .auth-card {
-            background: #111316;
+            background: #ffffff;
             width: 100%;
             max-width: 420px;
             padding: 2rem 1.75rem;
             border-radius: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05), 0 4px 8px rgba(0, 0, 0, 0.02);
             transition: all 0.2s ease;
+            border: 1px solid #e9edf2;
         }
 
-        /* заголовок (лаконично) */
+        /* заголовок */
         .auth-title {
-            font-size: 1.8rem;
+            font-size: 1.9rem;
             font-weight: 600;
             letter-spacing: -0.3px;
-            background: linear-gradient(135deg, #ffffff, #b0b3c0);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
+            color: #1a2c3e;
             margin-bottom: 0.25rem;
         }
 
         .subhead {
             font-size: 0.85rem;
-            color: #8f92a0;
+            color: #5b6f82;
             margin-bottom: 2rem;
-            border-left: 2px solid #2a6df4;
-            padding-left: 0.65rem;
+            border-left: 3px solid #2c7a6e;
+            padding-left: 0.75rem;
         }
 
         /* поля ввода */
@@ -62,41 +59,41 @@
         .input-label {
             display: block;
             font-size: 0.75rem;
-            font-weight: 500;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #a0a3b3;
+            letter-spacing: 0.4px;
+            color: #3e5a6b;
             margin-bottom: 0.5rem;
         }
 
         .input-field {
             width: 100%;
-            background: #1a1d24;
-            border: 1px solid #2a2e38;
+            background: #f9fbfd;
+            border: 1px solid #dce3e9;
             border-radius: 1.2rem;
             padding: 0.9rem 1.2rem;
             font-size: 1rem;
-            color: #eceff4;
+            color: #1e2f3c;
             transition: all 0.2s;
             outline: none;
             font-family: inherit;
         }
 
         .input-field:focus {
-            border-color: #2a6df4;
-            box-shadow: 0 0 0 3px rgba(42, 109, 244, 0.2);
-            background: #1f232c;
+            border-color: #2c7a6e;
+            box-shadow: 0 0 0 3px rgba(44, 122, 110, 0.12);
+            background: #ffffff;
         }
 
         .input-field::placeholder {
-            color: #5a5e70;
+            color: #9aabba;
             font-weight: 400;
         }
 
-        /* кнопка */
+        /* кнопка — синий акцент, без жёлтого/красного */
         .btn-login {
             width: 100%;
-            background: #2a6df4;
+            background: #2c7a6e;
             border: none;
             border-radius: 2rem;
             padding: 0.9rem 0;
@@ -108,33 +105,33 @@
             margin-top: 0.5rem;
             font-family: inherit;
             letter-spacing: 0.3px;
-            box-shadow: 0 6px 14px rgba(42, 109, 244, 0.2);
+            box-shadow: 0 4px 8px rgba(44, 122, 110, 0.15);
         }
 
         .btn-login:hover {
-            background: #1a5be0;
+            background: #23685e;
             transform: scale(0.98);
-            box-shadow: 0 4px 10px rgba(42, 109, 244, 0.3);
+            box-shadow: 0 2px 6px rgba(44, 122, 110, 0.2);
         }
 
-        /* доп. минималистичный текст */
+        /* дополнительный текст */
         .demo-hint {
             text-align: center;
             margin-top: 2rem;
             font-size: 0.7rem;
-            color: #545a6e;
-            border-top: 1px solid #1e2128;
+            color: #8f9eac;
+            border-top: 1px solid #e6eaef;
             padding-top: 1.5rem;
         }
 
-        /* адаптивность */
+        /* адаптив */
         @media (max-width: 480px) {
             .auth-card {
                 padding: 1.75rem 1.25rem;
                 border-radius: 1.5rem;
             }
             .auth-title {
-                font-size: 1.5rem;
+                font-size: 1.6rem;
             }
             .input-field {
                 padding: 0.75rem 1rem;
@@ -147,10 +144,9 @@
         <div class="auth-title">Добро пожаловать</div>
         <div class="subhead">Войдите, чтобы продолжить</div>
 
-        <!-- форма (пока без реальной отправки) -->
         <div class="input-group">
             <label class="input-label">Email</label>
-            <input type="email" class="input-field" placeholder="example@mail.ru" autocomplete="email">
+            <input type="email" class="input-field" placeholder="hello@example.com" autocomplete="email">
         </div>
 
         <div class="input-group">
@@ -160,12 +156,11 @@
 
         <button class="btn-login" id="loginBtn">Войти</button>
         <div class="demo-hint">
-            ⚡ Прототип — проверка внешнего вида и кликабельности
+            ✨ Прототип — светлая тема (без жёлтого/красного)
         </div>
     </div>
 
     <script>
-        // легкое демо: просто показываем уведомление для имитации (без бэкенда)
         const btn = document.getElementById('loginBtn');
         if (btn) {
             btn.addEventListener('click', (e) => {
@@ -173,7 +168,7 @@
                 const emailInput = document.querySelector('input[type="email"]');
                 const passwordInput = document.querySelector('input[type="password"]');
                 
-                let message = '🚀 Кнопка "Войти" сработала (демо)\n';
+                let message = '🔵 Кнопка "Войти" (демо)\n';
                 message += `Email: ${emailInput.value || 'не заполнено'}\n`;
                 message += `Пароль: ${passwordInput.value ? '••••••' : 'не заполнено'}`;
                 alert(message);
