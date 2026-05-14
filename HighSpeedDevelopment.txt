@@ -36,3 +36,8 @@ FigJam, Slides, Buzz, Site
 
 ********
 Линтёр срабатывает на ctrl+= (контрол плюс равно)
+
+***********
+$(ProjectDir)node_modules\.bin\eslint.cmd
+--fix "$(ItemPath)"
+$(ProjectDir)
