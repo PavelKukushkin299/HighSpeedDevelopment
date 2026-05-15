@@ -3,32 +3,31 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import pluginVue from "eslint-plugin-vue";
 import globals from "globals";
-import eslintConfigPrettier from "eslint-config-prettier"; // ← ДОБАВИТЬ
+import eslintConfigPrettier from "eslint-config-prettier";
+import vueParser from "vue-eslint-parser";
 
 export default tseslint.config(
-  // 1. Базовые рекомендованные конфигурации
   js.configs.recommended,
   ...pluginVue.configs["flat/recommended"],
-
-  // 2. Конфигурации с проверкой типов
   ...tseslint.configs.recommendedTypeChecked,
 
-  // 3. Настройки для Vue файлов
+  // Настройки для Vue файлов (ИСПРАВЛЕНО)
   {
     files: ["**/*.vue"],
     languageOptions: {
-      parser: "vue-eslint-parser",
+      parser: vueParser,
       parserOptions: {
         parser: tseslint.parser,
         ecmaVersion: "latest",
         sourceType: "module",
+        extraFileExtensions: [".vue"], // ← КЛЮЧЕВОЕ ДОБАВЛЕНИЕ
         projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },
   },
 
-  // 4. Настройки для TS/JS файлов
+  // Настройки для TS/JS файлов
   {
     files: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
     languageOptions: {
@@ -40,16 +39,14 @@ export default tseslint.config(
     },
   },
 
-  // 5. ОТКЛЮЧАЕМ ВСЕ ПРАВИЛА ФОРМАТИРОВАНИЯ (их будет обрабатывать Prettier)
-  eslintConfigPrettier, // ← ДОБАВИТЬ ЭТУ СТРОКУ
+  eslintConfigPrettier,
 
-  // 6. ТОЛЬКО логические правила ESLint (без форматирования)
+  // Логические правила
   {
     files: ["**/*.js", "**/*.ts", "**/*.vue"],
     rules: {
-      // Логические правила (оставляем ESLint)
       curly: ["error", "all"],
-      "no-unused-vars": "off", // отключаем, используем typescript версию
+      "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": [
         "error",
         {
@@ -58,20 +55,8 @@ export default tseslint.config(
         },
       ],
       "@typescript-eslint/no-explicit-any": "error",
-      "@typescript-eslint/strict-boolean-expressions": ["off"],
-
-      // Правила форматирования УДАЛЯЕМ (их будет делать Prettier)
-      // 'semi' - удалить
-      // 'indent' - удалить
-      // 'quotes' - удалить
-      // 'space-before-blocks' - удалить
-      // 'object-curly-spacing' - удалить
-      // 'array-bracket-spacing' - удалить
-      // 'comma-spacing' - удалить
-      // 'comma-style' - удалить
-      // 'eol-last' - удалить
-      // 'no-trailing-spaces' - удалить
-      // 'no-multiple-empty-lines' - удалить
+      "@typescript-eslint/strict-boolean-expressions": "warn",
+      "vue/multi-word-component-names": "off",
     },
     languageOptions: {
       globals: {
@@ -81,7 +66,7 @@ export default tseslint.config(
     },
   },
 
-  // 7. Игнорируемые файлы/папки
+  // Игнорируемые файлы
   {
     ignores: [
       "**/node_modules/**",
