@@ -1,84 +1,95 @@
 // eslint.config.js
-import js from '@eslint/js';
-import tseslint from 'typescript-eslint'; // Импортируем основной пакет
-import pluginVue from 'eslint-plugin-vue';
-import globals from 'globals';
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
+import pluginVue from "eslint-plugin-vue";
+import globals from "globals";
+import eslintConfigPrettier from "eslint-config-prettier"; // ← ДОБАВИТЬ
 
-export default tseslint.config( // Используем хелпер tseslint.config
-    // 1. Базовые рекомендованные конфигурации (без проверки типов)
-    js.configs.recommended,
-    ...pluginVue.configs['flat/recommended'],
+export default tseslint.config(
+  // 1. Базовые рекомендованные конфигурации
+  js.configs.recommended,
+  ...pluginVue.configs["flat/recommended"],
 
-    // 2. КОНФИГУРАЦИИ С ПРОВЕРКОЙ ТИПОВ (самое важное!)
-    //    Они подключают правила, которые требуют информации о типах.
-    ...tseslint.configs.recommendedTypeChecked,
-    // ...tseslint.configs.strictTypeChecked, // Опционально: ещё более строгие правила
+  // 2. Конфигурации с проверкой типов
+  ...tseslint.configs.recommendedTypeChecked,
 
-    // 3. Настройки для Vue файлов
-    {
-        files: ['**/*.vue'],
-        languageOptions: {
-            parser: 'vue-eslint-parser',
-            parserOptions: {
-                parser: tseslint.parser, // Используем парсер из tseslint
-                ecmaVersion: 'latest',
-                sourceType: 'module',
-                // НАСТРОЙКИ ПАРСЕРА ДЛЯ ТИПОВ (ключевая часть!)
-                projectService: true,
-                tsconfigRootDir: import.meta.dirname,
-            },
-        },
+  // 3. Настройки для Vue файлов
+  {
+    files: ["**/*.vue"],
+    languageOptions: {
+      parser: "vue-eslint-parser",
+      parserOptions: {
+        parser: tseslint.parser,
+        ecmaVersion: "latest",
+        sourceType: "module",
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
+  },
 
-    // 4. Настройки для TS/JS файлов
-    {
-        files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
-        languageOptions: {
-            parser: tseslint.parser,
-            parserOptions: {
-                projectService: true,
-                tsconfigRootDir: import.meta.dirname,
-            },
-        },
+  // 4. Настройки для TS/JS файлов
+  {
+    files: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
+  },
 
-    // 5. Ваши личные правила (C# стиль)
-    {
-        files: ['**/*.js', '**/*.ts', '**/*.vue'],
-        rules: {
-            'semi': ['error', 'always'],
-            'indent': ['error', 4],
-            'quotes': ['error', 'single', { 'avoidEscape': true }],
-            'curly': ['error', 'all'],
-            'space-before-blocks': ['error', 'always'],
-            'object-curly-spacing': ['error', 'always'],
-            'array-bracket-spacing': ['error', 'always'],
-            'comma-spacing': ['error', { 'before': false, 'after': true }],
-            'comma-style': ['error', 'last'],
-            'eol-last': ['error', 'always'],
-            'no-trailing-spaces': 'error',
-            'no-multiple-empty-lines': ['error', { 'max': 1 }],
+  // 5. ОТКЛЮЧАЕМ ВСЕ ПРАВИЛА ФОРМАТИРОВАНИЯ (их будет обрабатывать Prettier)
+  eslintConfigPrettier, // ← ДОБАВИТЬ ЭТУ СТРОКУ
 
-            // Отключаем правило, вызвавшее ошибку, если оно всё ещё мешает
-            // '@typescript-eslint/strict-boolean-expressions': 'off'
+  // 6. ТОЛЬКО логические правила ESLint (без форматирования)
+  {
+    files: ["**/*.js", "**/*.ts", "**/*.vue"],
+    rules: {
+      // Логические правила (оставляем ESLint)
+      curly: ["error", "all"],
+      "no-unused-vars": "off", // отключаем, используем typescript версию
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
         },
-        languageOptions: {
-            globals: {
-                ...globals.browser,
-                ...globals.node,
-            },
-        },
+      ],
+      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/strict-boolean-expressions": ["off"],
+
+      // Правила форматирования УДАЛЯЕМ (их будет делать Prettier)
+      // 'semi' - удалить
+      // 'indent' - удалить
+      // 'quotes' - удалить
+      // 'space-before-blocks' - удалить
+      // 'object-curly-spacing' - удалить
+      // 'array-bracket-spacing' - удалить
+      // 'comma-spacing' - удалить
+      // 'comma-style' - удалить
+      // 'eol-last' - удалить
+      // 'no-trailing-spaces' - удалить
+      // 'no-multiple-empty-lines' - удалить
     },
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
+    },
+  },
 
-    // 6. Игнорируемые файлы/папки
-    {
-        ignores: [
-            '**/node_modules/**',
-            '**/.nuxt/**',
-            '**/.output/**',
-            '**/dist/**',
-            '**/*.config.js',
-            '**/*.config.ts',
-        ],
-    }
+  // 7. Игнорируемые файлы/папки
+  {
+    ignores: [
+      "**/node_modules/**",
+      "**/.nuxt/**",
+      "**/.output/**",
+      "**/dist/**",
+      "**/*.config.js",
+      "**/*.config.ts",
+    ],
+  },
 );
