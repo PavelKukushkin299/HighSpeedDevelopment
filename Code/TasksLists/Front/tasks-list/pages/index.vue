@@ -6,7 +6,7 @@
 </template>
 
 <style lang="scss" scoped>
-@use "~/assets/css/theme.scss" as *;
+@use '~/assets/css/theme.scss' as *;
 
 .container {
   text-align: center;
