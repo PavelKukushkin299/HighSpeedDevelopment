@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
-  <CodeSnippet Format="1.0.0">
-    <Header>
-      <Title>Vue Component (SCSS + TS)</Title>
-      <Shortcut>vuecomp</Shortcut>
-      <Description>Сниппет для создания Vue компонента с шаблоном, скриптом и SCSS стилями</Description>
-      <Author>User</Author>
-    </Header>
-    <Snippet>
-      <Declarations>
-        <Literal>
-          <ID>ComponentName</ID>
-          <ToolTip>Название компонента</ToolTip>
-          <Default>MyComponent</Default>
-        </Literal>
-      </Declarations>
-      <Code Language="html">
-        <![CDATA[<template>
-  <div class="${ComponentName/^(.+)$/\L$1/}">
-    <!-- контент -->
-  </div>
+<CodeSnippet Format="1.1.0" xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <Header>
+    <Title>Vue-Nuxt: Component (SCSS + TS)</Title>
+    <Author>My</Author>
+    <Shortcut>vuecomp</Shortcut>
+    <Description>Сниппет для создания Vue компонента с шаблоном, скриптом и SCSS стилями</Description>
+    <SnippetTypes>
+      <SnippetType>Expansion</SnippetType>
+    </SnippetTypes>
+  </Header>
+  <Snippet>
+    <Declarations>
+      <Literal>
+        <ID>ComponentName</ID>
+        <ToolTip>Название компонента (PascalCase, например: MyComponent)</ToolTip>
+        <Default>MyComponent</Default>
+      </Literal>
+      <Literal>
+        <ID>cssClass</ID>
+        <ToolTip>CSS класс компонента (kebab-case)</ToolTip>
+        <Default>my-component</Default>
+      </Literal>
+    </Declarations>
+    <Code Language="html">
+      <![CDATA[
+<template>
+  <div class="my-component"></div>
 </template>
 
 <script setup lang="ts">
-// --- Пропсы ---
-interface Props {
-  // defineProps<Props>()
-}
+// interface Props {
+//   title?: string
+// }
+// defineProps<Props>()
 
-// --- События ---
-interface Emits {
-  // (e: 'event-name'): void
-}
-
+// interface Emits {
+//   (e: 'update', value: string): void
+// }
 // const emit = defineEmits<Emits>()
 
-// --- Реактивные данные ---
 // const state = ref<string>('')
 
-// --- Методы ---
 // const handleClick = () => {}
 
-// --- Вычисляемые свойства ---
 // const computedValue = computed(() => '')
 </script>
 
 <style scoped lang="scss">
-.${ComponentName/^(.+)$/\L$1/} {
-  // стили компонента
+.my-component {
 }
-</style>]]>
-      </Code>
-    </Snippet>
-  </CodeSnippet>
-</CodeSnippets>
+</style>
+]]>
+    </Code>
+  </Snippet>
+</CodeSnippet>
