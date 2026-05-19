@@ -6,6 +6,7 @@
     </label>
 
     <!-- Само поле ввода -->
+
     <input
       :id="inputId"
       :type="type"
