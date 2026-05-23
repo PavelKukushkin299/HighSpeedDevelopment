@@ -15,6 +15,7 @@
       :class="['ui-input-field', { 'ui-input-field--error': hasError }]"
       @input="handleInput"
       @blur="handleBlur"
+      @change="handleChange"
     />
 
     <!-- Сообщение об ошибке -->
@@ -44,6 +45,8 @@ const props = withDefaults(defineProps<Props>(), {
 
 interface Emits {
   (e: 'update:modelValue', value: string): void;
+  (e: 'blur'): void;
+  (e: 'change', value: string): void;
 }
 const emit = defineEmits<Emits>();
 
@@ -53,7 +56,12 @@ const handleInput = (event: Event) => {
 };
 
 const handleBlur = () => {
-  // пока пусто
+  emit('blur');
+};
+
+const handleChange = (event: Event) => {
+  const target = event.target as HTMLInputElement;
+  emit('change', target.value);
 };
 
 const hasError = computed(() => !!props.errorMessage);
