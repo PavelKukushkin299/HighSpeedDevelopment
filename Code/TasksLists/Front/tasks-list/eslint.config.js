@@ -58,6 +58,15 @@ export default tseslint.config(
       '@typescript-eslint/strict-boolean-expressions': 'warn',
       'vue/multi-word-component-names': 'off',
       'vue/v-bind-style': 'off',
+      'vue/no-undef-components': [
+        'error',
+        {
+          ignorePatterns: [
+            // Опционально: разрешить глобальные компоненты Nuxt (если нужны)
+            // 'NuxtLink', 'NuxtPage', 'ClientOnly'
+          ],
+        },
+      ],
     },
     languageOptions: {
       globals: {
