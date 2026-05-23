@@ -1,6 +1,6 @@
 <template>
   <div class="ui-input-wrapper">
-    <!-- Метка (label) — отображается только если передана -->
+    <!-- Метка (title) — отображается только если передана -->
     <label v-if="title" :for="inputId" class="ui-input-title">
       {{ title }}
     </label>
@@ -42,16 +42,18 @@ const props = withDefaults(defineProps<Props>(), {
   errorMessage: '',
 });
 
-//interface Emits {
-//  (e: 'update', value: string): void;
-//}
-//const emit = defineEmits<Emits>();
+const emit = defineEmits<{
+  (e: 'update:modelValue', value: string): void;
+}>();
 
-// const state = ref<string>('')
+const handleInput = (event: Event) => {
+  const target = event.target as HTMLInputElement;
+  emit('update:modelValue', target.value);
+};
 
-// const handleClick = () => {}
-
-// const computedValue = computed(() => '')
+const handleBlur = () => {
+  // пока пусто
+};
 
 const hasError = computed(() => !!props.errorMessage);
 </script>
