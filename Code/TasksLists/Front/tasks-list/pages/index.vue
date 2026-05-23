@@ -11,6 +11,8 @@
         title="Email"
         type="email"
         placeholder="example@mail.ru"
+        @blur="handleBlur"
+        @change="handleChange"
       />
 
       <p style="margin-top: 1rem">Значение: {{ testValue }}</p>
@@ -23,6 +25,14 @@ import UiInput from '@/components/atoms/UiInput.vue';
 import { ref } from 'vue';
 
 const testValue = ref('');
+
+const handleBlur = () => {
+  console.log('blur');
+};
+
+const handleChange = (value: string) => {
+  console.log('change', value);
+};
 </script>
 
 <style lang="scss" scoped>
