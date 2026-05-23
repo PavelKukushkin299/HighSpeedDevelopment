@@ -1,8 +1,8 @@
 <template>
   <div class="ui-input-wrapper">
     <!-- Метка (label) — отображается только если передана -->
-    <label v-if="label" :for="inputId" class="ui-input-label">
-      {{ label }}
+    <label v-if="title" :for="inputId" class="ui-input-title">
+      {{ title }}
     </label>
 
     <!-- Само поле ввода -->

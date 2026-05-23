@@ -2,8 +2,28 @@
   <div class="container">
     <h1>Добро пожаловать в Nuxt 3!</h1>
     <p class="test">SCSS работает!</p>
+
+    <div style="padding: 2rem; max-width: 400px">
+      <h2>Тест UiInput</h2>
+
+      <UiInput
+        v-model="testValue"
+        title="Email"
+        type="email"
+        placeholder="example@mail.ru"
+      />
+
+      <p style="margin-top: 1rem">Значение: {{ testValue }}</p>
+    </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import UiInput from '@/components/atoms/UiInput.vue';
+import { ref } from 'vue';
+
+const testValue = ref('');
+</script>
 
 <style lang="scss" scoped>
 @use '~/assets/css/theme.scss' as *;
