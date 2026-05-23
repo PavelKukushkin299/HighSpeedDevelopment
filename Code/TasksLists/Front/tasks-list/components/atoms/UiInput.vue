@@ -42,9 +42,10 @@ const props = withDefaults(defineProps<Props>(), {
   errorMessage: '',
 });
 
-const emit = defineEmits<{
+interface Emits {
   (e: 'update:modelValue', value: string): void;
-}>();
+}
+const emit = defineEmits<Emits>();
 
 const handleInput = (event: Event) => {
   const target = event.target as HTMLInputElement;
