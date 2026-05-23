@@ -1,11 +1,9 @@
 <template>
   <div class="ui-input-wrapper">
-    <!-- Метка (title) — отображается только если передана -->
     <label v-if="title" :for="inputId" class="ui-input-title">
       {{ title }}
     </label>
 
-    <!-- Само поле ввода -->
     <input
       :id="inputId"
       v-bind:type="inputType"
@@ -18,7 +16,6 @@
       @change="handleChange"
     />
 
-    <!-- Сообщение об ошибке -->
     <p v-if="errorMessage" class="ui-input-error">
       {{ errorMessage }}
     </p>
