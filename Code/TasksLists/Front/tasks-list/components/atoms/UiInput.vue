@@ -23,7 +23,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
+
+const inputId = useId();
 
 interface Props {
   modelValue: string | number;
