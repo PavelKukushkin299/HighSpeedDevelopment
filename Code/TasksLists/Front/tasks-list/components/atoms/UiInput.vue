@@ -67,6 +67,18 @@ const hasError = computed(() => !!props.errorMessage);
 </script>
 
 <style scoped lang="scss">
-.my-component {
+.ui-input-wrapper {
+}
+
+.ui-input-title {
+}
+
+.ui-input-field {
+}
+
+.ui-input-field--error {
+}
+
+.ui-input-error {
 }
 </style>

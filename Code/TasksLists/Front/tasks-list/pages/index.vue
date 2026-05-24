@@ -11,7 +11,7 @@
         title="Email"
         type="email"
         placeholder="example@mail.ru"
-        errorMessage=""
+        error-message=""
         @blur="handleBlur"
         @change="handleChange"
       />
