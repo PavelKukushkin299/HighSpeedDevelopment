@@ -1,3 +1,4 @@
+/** eslint-disable vue/no-undef-components */
 <template>
   <div class="container">
     <h1>Добро пожаловать в Nuxt 3!</h1>
@@ -22,8 +23,8 @@
 </template>
 
 <script setup lang="ts">
-import UiInput from '@/components/atoms/UiInput.vue';
-import { ref } from 'vue';
+/*import UiInput from '@/components/atoms/UiInput.vue';*/
+/*import { ref } from 'vue';*/
 
 const testValue = ref('');
 
