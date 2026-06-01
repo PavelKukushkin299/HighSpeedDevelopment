@@ -35,7 +35,6 @@ interface Props {
   disabled?: boolean;
   errorMessage?: string;
 }
-
 const props = withDefaults(defineProps<Props>(), {
   inputType: 'text',
   disabled: false,
