@@ -1,0 +1,30 @@
+<CodeSnippet Format="1.1.0" xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <Header>
+    <Title>Vue-Nuxt: Props: Component: Input </Title>
+    <Author>My</Author>
+    <Shortcut>vuepropscomponentinput</Shortcut>
+    <Description>Фрагмент кода для определения пропсов для компонента input</Description>
+    <SnippetTypes>
+      <SnippetType>Expansion</SnippetType>
+    </SnippetTypes>
+  </Header>
+  <Snippet>
+    <Code Language="TypeScript">
+	<![CDATA[
+	interface Props {
+  modelValue: string | number;
+  inputType?: string;
+  title: string;
+  placeholder: string;
+  disabled?: boolean;
+  errorMessage?: string;
+}
+const props = withDefaults(defineProps<Props>(), {
+  inputType: 'text',
+  disabled: false,
+  errorMessage: '',
+});
+	]]>
+	</Code>
+  </Snippet>
+</CodeSnippet>

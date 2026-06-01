@@ -1,0 +1,27 @@
+<CodeSnippet Format="1.1.0" xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <Header>
+    <Title>Vue-Nuxt: Props: Common</Title>
+    <Author>My</Author>
+    <Shortcut>vueprops</Shortcut>
+    <Description>Фрагмент кода для определения пропсов общего вида</Description>
+    <SnippetTypes>
+      <SnippetType>Expansion</SnippetType>
+    </SnippetTypes>
+  </Header>
+  <Snippet>
+    <Code Language="TypeScript">
+	<![CDATA[
+	interface Props {
+  modelValue: string | number;
+  value1?: number;
+  value2: string;
+  value3?: boolean;
+}
+const props = withDefaults(defineProps<Props>(), {
+  value1: 'value1',
+  value3: false
+});
+	]]>
+	</Code>
+  </Snippet>
+</CodeSnippet>

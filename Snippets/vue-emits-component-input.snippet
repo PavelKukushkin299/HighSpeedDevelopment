@@ -1,0 +1,37 @@
+<CodeSnippet Format="1.1.0" xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <Header>
+    <Title>Vue-Nuxt: Emits: Component: Input </Title>
+    <Author>My</Author>
+    <Shortcut>vueemitscomponentinput</Shortcut>
+    <Description>Фрагмент кода для определения событий для компонента input</Description>
+    <SnippetTypes>
+      <SnippetType>Expansion</SnippetType>
+    </SnippetTypes>
+  </Header>
+  <Snippet>
+    <Code Language="TypeScript">
+	<![CDATA[
+	interface Emits {
+  (e: 'update:modelValue', value: string): void;
+  (e: 'blur'): void;
+  (e: 'change', value: string): void;
+}
+const emit = defineEmits<Emits>();
+
+const handleInput = (event: Event) => {
+  const target = event.target as HTMLInputElement;
+  emit('update:modelValue', target.value);
+};
+
+const handleBlur = () => {
+  emit('blur');
+};
+
+const handleChange = (event: Event) => {
+  const target = event.target as HTMLInputElement;
+  emit('change', target.value);
+};
+	]]>
+	</Code>
+  </Snippet>
+</CodeSnippet>
