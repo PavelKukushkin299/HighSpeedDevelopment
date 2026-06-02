@@ -61,3 +61,8 @@ Prettier x64 Mads Kristensen's
 
 Первое задание:
 «Сгенерируй экран авторизации на чистом HTML/CSS с полями Email, Пароль и кнопкой Войти. Стили — тёмная тема, карточка по центру, минимализм. Без бэкенда, просто прототип.»
+
+***********
+Мои снипеты
+C:\Users\prog\Documents\Visual Studio 2022\Code Snippets\TypeScript\My Code Snippets
+C:\Users\prog\Documents\Visual Studio 2022\Code Snippets\Visual Web Developer\My HTML Snippets
