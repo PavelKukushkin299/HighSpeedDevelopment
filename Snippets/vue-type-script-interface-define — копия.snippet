@@ -1,0 +1,37 @@
+<CodeSnippet Format="1.1.0" xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <Header>
+    <Title>Vue-Nuxt: Type Script: Interface Define</Title>
+    <Author>My</Author>
+    <Shortcut>vuereactivecomputed</Shortcut>
+    <Description>Определение интерфейса Type Script и пример его использования</Description>
+    <SnippetTypes>
+      <SnippetType>Expansion</SnippetType>
+    </SnippetTypes>
+  </Header>
+  <Snippet>
+    <Code Language="TypeScript">
+	<![CDATA[
+	interface MyType {
+  value1: string | number;
+  value2?: string;
+  value3?: boolean;
+  myFunction: (param: string) => void;
+}
+
+const myVar: MyType = {
+  value1: 1,
+  value2: 'value2',
+  value3: true,
+  myFunction: (param) => console.log(param),
+};
+
+const myHandler = (param: MyType) => {
+  console.log(param.value1);
+  console.log(param.value2);
+  console.log(param.value3);
+  param.myFunction('myHandler');
+};
+	]]>
+	</Code>
+  </Snippet>
+</CodeSnippet>

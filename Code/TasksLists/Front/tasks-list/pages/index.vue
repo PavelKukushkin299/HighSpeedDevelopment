@@ -7,12 +7,12 @@
     <div style="padding: 2rem; max-width: 400px">
       <h2>Тест UiInput</h2>
 
-      <UiInput
+      <TestInput
         v-model="testValue"
         title="Email"
         type="email"
         placeholder="example@mail.ru"
-        error-message=""
+        error-message="my error"
         @blur="handleBlur"
         @change="handleChange"
       />

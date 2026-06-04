@@ -18,7 +18,10 @@
   :value="modelValue"
   :placeholder="placeholder"
   :disabled="disabled"
-  :class="['ui-input', { 'ui-input---error': hasError }]"
+  :class="[
+    'ui-component__field',
+    { 'ui-component_field--error': hasError },
+  ]"
   @input="handleInput"
   @blur="handleBlur"
   @change="handleChange"
