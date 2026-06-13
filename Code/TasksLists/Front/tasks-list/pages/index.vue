@@ -16,7 +16,7 @@
         @blur="handleBlur"
         @change="handleChange"
       />
-
+      
       <p style="margin-top: 1rem">Значение: {{ testValue }}</p>
     </div>
   </div>
