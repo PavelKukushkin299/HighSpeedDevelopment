@@ -1,4 +1,5 @@
 {
   "bom": false,
-  "singleQuote": true
+  "singleQuote": true,
+  "singleAttributePerLine": true
 }
