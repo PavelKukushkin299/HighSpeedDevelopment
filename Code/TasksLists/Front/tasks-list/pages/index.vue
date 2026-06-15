@@ -7,7 +7,7 @@
     <div style="padding: 2rem; max-width: 400px">
       <h2>Тест UiInput</h2>
 
-      <UiTestInput
+      <UiInput
         v-model="testValue"
         title="Email"
         type="email"
