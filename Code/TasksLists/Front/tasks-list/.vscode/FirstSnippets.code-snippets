@@ -2,7 +2,7 @@
   // HTML элементы
 
   "Элемент template": {
-    "prefix": "vue_El_template",
+    "prefix": "v_El_template",
     "body": [
       "<template>",
       "  <div class=\"ui-component\">",
@@ -24,7 +24,7 @@
   },
 
   "Элемент paragraph": {
-    "prefix": "vue_El_paragraph",
+    "prefix": "v_El_paragraph",
     "body": [
       "<p v-if=\"message\" class=\"ui-component--message\">",
       "  {{ message }}",
@@ -34,7 +34,7 @@
   },
 
   "Элемент label": {
-    "prefix": "vue_El_label",
+    "prefix": "v_El_label",
     "body": [
       "<label v-if=\"label\" :for=\"inputId\" class=\"ui-component__label\">",
       "  {{ label }}",
@@ -44,7 +44,7 @@
   },
 
   "Элемент input": {
-    "prefix": "vue_El_input",
+    "prefix": "v_El_input",
     "body": [
       "<input",
       "  :id=\"inputId\"",
@@ -65,7 +65,7 @@
   },
 
   "Элемент if": {
-    "prefix": "vue_El_if",
+    "prefix": "v_El_if",
     "body": [
       "<div v-if=\"${1:condition}\" class=\"ui-component__conditional\">",
       "  $0",
@@ -77,13 +77,13 @@
   // Vue Code
 
   "Вычисляемое свойство Computed": {
-    "prefix": "vue_C_Computed",
+    "prefix": "v_C_Computed",
     "body": ["const ${1:reactiveVar} = computed(() => ${2:'код свойства'});"],
     "description": "Фрагмент кода для определения вычисляемого свойства computed",
   },
 
   "Определение пропсов": {
-    "prefix": "vue_C_Props",
+    "prefix": "v_C_Props",
     "body": [
       "interface Props {",
       "  modelValue: string | number;",
@@ -100,7 +100,7 @@
   },
 
   "Пропсы элемента input": {
-    "prefix": "vue_C_Props_Input",
+    "prefix": "v_C_Props_Input",
     "body": [
       "interface Props {",
       "  modelValue: string | number;",
@@ -120,13 +120,13 @@
   },
 
   "Создание идентификатора Input": {
-    "prefix": "vue_C_Create_Input_Uid",
+    "prefix": "v_C_Create_Input_Uid",
     "body": ["const inputId = useId();"],
     "description": "Создаёт идентификатор для input с помощью useId",
   },
 
   "Определение событий Input": {
-    "prefix": "vue_C_Emit_For_Input",
+    "prefix": "v_C_Emit_For_Input",
     "body": [
       "interface Emits {",
       "  (e: 'update:modelValue', value: string): void;",
@@ -153,7 +153,7 @@
   },
 
   "Определение событий": {
-    "prefix": "vue_C_Emit",
+    "prefix": "v_C_Emit",
     "body": [
       "interface Emits {",
       "  (e: 'update:modelValue', value: string): void;",
@@ -175,7 +175,7 @@
   },
 
   "Директива импорт": {
-    "prefix": "vue_C_Importm",
+    "prefix": "v_C_Importm",
     "body": ["import { ${1:module_name} } from '${2:vue}';"],
     "description": "Фрагмент кода для импорта внешней зависимости (модуля)",
   },
@@ -183,7 +183,7 @@
   // Type Script
 
   "Определение интерфейса Type Script": {
-    "prefix": "vue_Ts_Interface Define",
+    "prefix": "v_Ts_Interface Define",
     "body": [
       "interface MyType {",
       "  value1: string | number;",
@@ -212,7 +212,7 @@
   // HTML компоненты (Custom Components)
 
   "Кастомный компонент UiInput": {
-    "prefix": "vue_CC_UiInput",
+    "prefix": "v_CC_UiInput",
     "body": [
       "<template>",
       "  <div class=\"ui-input\">",
