@@ -211,8 +211,8 @@
 
   // HTML компоненты (Custom Components)
 
-  "Кастомный компонент UiInput": {
-    "prefix": "v_CC_UiInput",
+  "Кастомный компонент UiInput полная версия": {
+    "prefix": "v_CC_UiInput_Full",
     "body": [
       "<template>",
       "  <div class=\"ui-input\">",
@@ -305,5 +305,21 @@
       "</style>",
     ],
     "description": "Сниппет для создания кастомного Input компонента UiInput",
+  },
+
+  "Кастомный компонент UiInput короткая версия": {
+    "prefix": "v_CC_UiInput_Short",
+    "body": [
+      "<UiInput",
+      "  v-model=\"${1:testValue}\"",
+      "  title=\"${2:Email}\"",
+      "  type=\"${3|text,email,password,number|}\"",
+      "  placeholder=\"${4:example@mail.ru}\"",
+      "  error-message=\"${5:}\"",
+      "  @blur=\"${6:handleBlur}\"",
+      "  @change=\"${7:handleChange}\"",
+      "/>",
+    ],
+    "description": "Сниппет для вставки компонента UiInput",
   },
 }

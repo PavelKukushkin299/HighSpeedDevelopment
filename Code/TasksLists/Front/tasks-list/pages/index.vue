@@ -6,7 +6,6 @@
 
     <div style="padding: 2rem; max-width: 400px">
       <h2>Тест UiInput</h2>
-
       <UiInput
         v-model="testValue"
         title="Email"
@@ -16,13 +15,13 @@
         @blur="handleBlur"
         @change="handleChange"
       />
-      
       <p style="margin-top: 1rem">Значение: {{ testValue }}</p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+
 /*import UiInput from '@/components/atoms/UiInput.vue';*/
 /*import { ref } from 'vue';*/
 
