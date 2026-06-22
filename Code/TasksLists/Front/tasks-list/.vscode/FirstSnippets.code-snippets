@@ -74,6 +74,12 @@
     "description": "Сниппет для создания условного блока if в разметке",
   },
 
+  "Параграф с интеополяцией": {
+    "prefix": "v_El_interpol_par",
+    "body": ["<p>{{ ${1:testValue} }}</p>"],
+    "description": "Сниппет для создания параграфа с интерполяцией",
+  },
+
   // Vue Code
 
   "Вычисляемое свойство Computed": {
@@ -125,7 +131,7 @@
     "description": "Создаёт идентификатор для input с помощью useId",
   },
 
-  "Определение событий Input": {
+  "Генератор событий Input": {
     "prefix": "v_C_Emit_For_Input",
     "body": [
       "interface Emits {",
@@ -152,7 +158,7 @@
     "description": "Фрагмент кода для определения событий для компонента input",
   },
 
-  "Определение событий": {
+  "Генератор событий": {
     "prefix": "v_C_Emit",
     "body": [
       "interface Emits {",
@@ -175,9 +181,25 @@
   },
 
   "Директива импорт": {
-    "prefix": "v_C_Importm",
+    "prefix": "v_C_Import",
     "body": ["import { ${1:module_name} } from '${2:vue}';"],
     "description": "Фрагмент кода для импорта внешней зависимости (модуля)",
+  },
+
+  "Определение реактивной переменной": {
+    "prefix": "v_C_Ref_Define",
+    "body": ["const ${1:testValue} = ref(${2:''});"],
+    "description": "Фрагмент кода для определения реактивной переменной ref",
+  },
+
+  "Обработчик событий": {
+    "prefix": "v_C_Handler",
+    "body": [
+      "const handleEvent = (value: string) => {",
+      "  console.log('${1:event}', value);",
+      "};",
+    ],
+    "description": "Фрагмент кода для обработчика события",
   },
 
   // Type Script
@@ -321,5 +343,21 @@
       "/>",
     ],
     "description": "Сниппет для вставки компонента UiInput",
+  },
+
+  "Определение блока стиля": {
+    "prefix": "v_S_Define",
+    "body": [
+      "<style scoped lang=\"scss\">",
+      "@use '~/assets/css/theme.scss' as *;",
+      "",
+      ".${1:custom-style} {",
+      "  color: \\$primary-color;",
+      "  text-align: center;",
+      "  $0",
+      "}",
+      "</style>",
+    ],
+    "description": "Сниппет для создания блока стилей SCSS с подключением переменных",
   },
 }
