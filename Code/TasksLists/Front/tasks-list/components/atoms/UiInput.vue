@@ -1,6 +1,6 @@
 <template>
-  <div class="ui-input-wrapper">
-    <label v-if="title" :for="inputId" class="ui-input-title">
+  <div class="ui-input">
+    <label v-if="title" :for="inputId" class="ui-input__label">
       {{ title }}
     </label>
 
@@ -10,13 +10,13 @@
       :value="modelValue"
       :placeholder="placeholder"
       :disabled="disabled"
-      :class="['ui-input-field', { 'ui-input-field--error': hasError }]"
+      :class="['ui-input__field', { 'ui-input__field--error': hasError }]"
       @input="handleInput"
       @blur="handleBlur"
       @change="handleChange"
     />
 
-    <p v-if="errorMessage" class="ui-input-error">
+    <p v-if="errorMessage" class="ui-input--error">
       {{ errorMessage }}
     </p>
   </div>
@@ -35,6 +35,7 @@ interface Props {
   disabled?: boolean;
   errorMessage?: string;
 }
+
 const props = withDefaults(defineProps<Props>(), {
   inputType: 'text',
   disabled: false,
@@ -66,18 +67,50 @@ const hasError = computed(() => !!props.errorMessage);
 </script>
 
 <style scoped lang="scss">
-.ui-input-wrapper {
+.ui-input {
+  margin-bottom: 1.5rem;
 }
 
-.ui-input-title {
+.ui-input__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #3e5a6b;
+  margin-bottom: 0.5rem;
 }
 
-.ui-input-field {
+.ui-input__field {
+  width: 100%;
+  background: #f9fbfd;
+  border: 1px solid #dce3e9;
+  border-radius: 1.2rem;
+  padding: 0.9rem 1.2rem;
+  font-size: 1rem;
+  color: #1e2f3c;
+  transition: all 0.2s;
+  outline: none;
+  font-family: inherit;
 }
 
-.ui-input-field--error {
+.ui-input__field:focus {
+    border-color: #2c7a6e;
+    box-shadow: 0 0 0 3px rgba(44, 122, 110, 0.12);
+    background: #ffffff;
 }
 
-.ui-input-error {
+@media (max-width: 480px) {
+    .input-field {
+        padding: 0.75rem 1rem;
+    }
+}
+
+.ui-input__field--error {
+  
+}
+
+.ui-input--error {
+  
 }
 </style>
