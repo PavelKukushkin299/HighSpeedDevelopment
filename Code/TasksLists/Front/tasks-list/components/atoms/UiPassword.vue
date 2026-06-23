@@ -14,18 +14,29 @@
       </label>
 
       <div class="ui-password__field-wrapper">
-        <input
-          :id="inputId"
-          type="password"
-          :value="modelValue"
-          :placeholder="placeholder"
-          :disabled="disabled"
-          :class="['ui-password__field', { 'ui-password__field--error': hasError }]"
-          :style="{ height: height + 'px' }"
-          @input="handleInput"
-          @blur="handleBlur"
-          @change="handleChange"
-        />
+        <div class="ui-password__field-container">
+          <input
+            :id="inputId"
+            :type="showPassword ? 'text' : 'password'"
+            :value="modelValue"
+            :placeholder="placeholder"
+            :disabled="disabled"
+            :class="['ui-password__field', { 'ui-password__field--error': hasError }]"
+            :style="{ height: height + 'px' }"
+            @input="handleInput"
+            @blur="handleBlur"
+            @change="handleChange"
+          />
+          <button
+            v-if="modelValue"
+            type="button"
+            class="ui-password__toggle"
+            @mousedown.prevent="toggleVisibility"
+            tabindex="-1"
+          >
+            {{ showPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
       </div>
 
       <p v-if="errorMessage" class="ui-password__error ui-password__error--left">
@@ -39,18 +50,29 @@
       </label>
 
       <div class="ui-password__field-wrapper">
-        <input
-          :id="inputId"
-          type="password"
-          :value="modelValue"
-          :placeholder="placeholder"
-          :disabled="disabled"
-          :class="['ui-password__field', { 'ui-password__field--error': hasError }]"
-          :style="{ height: height + 'px' }"
-          @input="handleInput"
-          @blur="handleBlur"
-          @change="handleChange"
-        />
+        <div class="ui-password__field-container">
+          <input
+            :id="inputId"
+            :type="showPassword ? 'text' : 'password'"
+            :value="modelValue"
+            :placeholder="placeholder"
+            :disabled="disabled"
+            :class="['ui-password__field', { 'ui-password__field--error': hasError }]"
+            :style="{ height: height + 'px' }"
+            @input="handleInput"
+            @blur="handleBlur"
+            @change="handleChange"
+          />
+          <button
+            v-if="modelValue"
+            type="button"
+            class="ui-password__toggle"
+            @mousedown.prevent="toggleVisibility"
+            tabindex="-1"
+          >
+            {{ showPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
       </div>
 
       <p v-if="errorMessage" class="ui-password__error ui-password__error--top">
@@ -61,7 +83,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, useId } from 'vue';
+import { computed, ref, useId } from 'vue';
 
 const inputId = useId();
 
@@ -83,7 +105,7 @@ const props = withDefaults(defineProps<Props>(), {
   errorMessage: '',
   labelPosition: 'top',
   labelWidth: 120,
-  height: 40,
+  height: 56,
 });
 
 interface Emits {
@@ -93,6 +115,12 @@ interface Emits {
 }
 
 const emit = defineEmits<Emits>();
+
+const showPassword = ref(false);
+
+const toggleVisibility = () => {
+  showPassword.value = !showPassword.value;
+};
 
 const handleInput = (event: Event) => {
   const target = event.target as HTMLInputElement;
@@ -113,8 +141,7 @@ const hasError = computed(() => !!props.errorMessage);
 
 <style scoped lang="scss">
 /* ====================================================
-   ТОЛЬКО СТРУКТУРНЫЕ СТИЛИ
-   НИЧЕГО НЕ СКРЫВАЕТ ГЛАЗ
+   СТРУКТУРНЫЕ СТИЛИ
    ==================================================== */
 
 .ui-password {
@@ -141,19 +168,56 @@ const hasError = computed(() => !!props.errorMessage);
   min-width: 0;
 }
 
+.ui-password__field-container {
+  position: relative;
+  width: 100%;
+}
+
 .ui-password__field {
   display: block;
   width: 100%;
   max-width: 100%;
-  padding-right: 2.5rem; /* оставляем место для нативного глаза */
+  padding-right: 3rem;
   outline: none;
   box-sizing: border-box;
   transition: all 0.2s ease;
 }
 
+/* --- СКРЫВАЕМ НАТИВНЫЙ ГЛАЗ ВО ВСЕХ БРАУЗЕРАХ --- */
+.ui-password__field::-webkit-reveal-button {
+  display: none !important;
+}
+
+.ui-password__field::-ms-reveal {
+  display: none !important;
+}
+
 .ui-password__field:disabled {
   cursor: not-allowed;
   opacity: 0.7;
+}
+
+/* --- Кастомный глаз --- */
+.ui-password__toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  z-index: 2;
+}
+
+.ui-password__toggle:focus-visible {
+  outline: 2px solid #2c7a6e;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* --- Сообщение об ошибке --- */
@@ -200,6 +264,7 @@ const hasError = computed(() => !!props.errorMessage);
   grid-column: 2;
 }
 
+/* --- Адаптив --- */
 @media (max-width: 550px) {
   .ui-password--label-left {
     display: flex;

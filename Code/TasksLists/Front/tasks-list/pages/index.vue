@@ -19,7 +19,6 @@
       />
 
       <UiPassword
-      class=""
       v-model="testValue"
       title="Пароль"
       placeholder="*********"
@@ -28,6 +27,12 @@
       :label-width="80"
       @blur="handleBlur"
       @change="handleChange"
+      />
+
+      <UiPassword
+        v-model="testValue"
+        title="Пароль"
+        placeholder="UiPassword"
       />
 
       <p>{{ testValue }}</p>
