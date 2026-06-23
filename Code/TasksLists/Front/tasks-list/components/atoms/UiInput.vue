@@ -29,7 +29,7 @@
       </div>
 
       <!-- Ошибка вынесена отдельно, под всем блоком -->
-      <p v-if="errorMessage" class="ui-input__error">
+      <p v-if="errorMessage" class="ui-input__error ui-input__error--left">
         {{ errorMessage }}
       </p>
     </template>
@@ -54,7 +54,7 @@
         />
       </div>
 
-      <p v-if="errorMessage" class="ui-input__error">
+      <p v-if="errorMessage" class="ui-input__error ui-input__error--top">
         {{ errorMessage }}
       </p>
     </template>
@@ -184,11 +184,20 @@ const hasError = computed(() => !!props.errorMessage);
   box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.12);
 }
 
-/* --- Сообщение об ошибке (поднято на 10px ближе к полю) --- */
-.ui-input__error {
+/* --- Сообщение об ошибке: режим "метка сверху" (обычный отступ) --- */
+.ui-input__error--top {
   font-size: 0.7rem;
   color: #d32f2f;
-  margin-top: -0.5rem;  /* поднято относительно стандартного отступа */
+  margin-top: 0.25rem;
+  margin-left: 0.5rem;
+  text-align: left;
+}
+
+/* --- Сообщение об ошибке: режим "метка слева" (поднято на 10px) --- */
+.ui-input__error--left {
+  font-size: 0.7rem;
+  color: #d32f2f;
+  margin-top: -0.5rem;  /* поднято ближе к полю */
   margin-left: 0.5rem;
   text-align: left;
 }
@@ -225,10 +234,10 @@ const hasError = computed(() => !!props.errorMessage);
 }
 
 /* --- Ошибка в режиме "слева" — на отдельной строке, под полем --- */
-.ui-input--label-left .ui-input__error {
+.ui-input--label-left .ui-input__error--left {
   grid-row: 2;
   grid-column: 2;
-  margin-top: -0.5rem;  /* поднято на 10px ближе к полю */
+  margin-top: -0.5rem;
   margin-left: 0.5rem;
 }
 
@@ -254,10 +263,10 @@ const hasError = computed(() => !!props.errorMessage);
     grid-column: auto;
   }
 
-  .ui-input--label-left .ui-input__error {
+  .ui-input--label-left .ui-input__error--left {
     grid-row: auto;
     grid-column: auto;
-    margin-top: -0.5rem;  /* сохраняем тот же отступ */
+    margin-top: 0.25rem; /* на мобильных возвращаем нормальный отступ */
     margin-left: 0.5rem;
   }
 }
