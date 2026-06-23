@@ -3,7 +3,6 @@
     class="ui-input" 
     :class="{ 'ui-input--label-left': labelPosition === 'left' }"
   >
-    <!-- Режим: метка слева (используем Grid) -->
     <template v-if="labelPosition === 'left'">
       <label 
         v-if="title" 
@@ -28,13 +27,11 @@
         />
       </div>
 
-      <!-- Ошибка вынесена отдельно, под всем блоком -->
       <p v-if="errorMessage" class="ui-input__error ui-input__error--left">
         {{ errorMessage }}
       </p>
     </template>
 
-    <!-- Режим: метка сверху (обычный flex) -->
     <template v-else>
       <label v-if="title" :for="inputId" class="ui-input__label">
         {{ title }}
@@ -110,6 +107,11 @@ const hasError = computed(() => !!props.errorMessage);
 </script>
 
 <style scoped lang="scss">
+@use '~/assets/css/theme.scss' as *;
+/* ====================================================
+   1. СТРУКТУРНЫЕ СТИЛИ (не меняются никогда)
+   ==================================================== */
+
 /* --- Базовая обёртка --- */
 .ui-input {
   display: flex;
@@ -124,16 +126,13 @@ const hasError = computed(() => !!props.errorMessage);
 /* --- Метка --- */
 .ui-input__label {
   display: block;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #1a2c3e;
-  margin-bottom: 0.4rem;
+  margin-bottom: $gap-label-input;
   text-align: left;
   word-wrap: break-word;
   hyphens: auto;
 }
 
-/* --- Обёртка для поля (без ошибки) --- */
+/* --- Обёртка для поля --- */
 .ui-input__field-wrapper {
   display: flex;
   flex-direction: column;
@@ -145,64 +144,27 @@ const hasError = computed(() => !!props.errorMessage);
   display: block;
   width: 100%;
   max-width: 100%;
-  background: #f9fbfd;
-  border: 1px solid #dce3e9;
-  border-radius: 1.2rem;
-  padding: 0.9rem 1.2rem;
-  font-size: 1rem;
-  color: #1e2f3c;
-  transition: all 0.2s;
+  padding: $padding-input;
   outline: none;
-  font-family: inherit;
+  font-family: $font-family-base;
+  font-size: $font-size-input;
   box-sizing: border-box;
-}
-
-.ui-input__field:focus {
-  border-color: #2c7a6e;
-  box-shadow: 0 0 0 3px rgba(44, 122, 110, 0.12);
-  background: #ffffff;
-}
-
-.ui-input__field::placeholder {
-  color: #9aabba;
-  font-weight: 400;
+  transition: all 0.2s ease;
 }
 
 .ui-input__field:disabled {
-  background: #eef2f5;
   cursor: not-allowed;
   opacity: 0.7;
 }
 
-/* --- Ошибка --- */
-.ui-input__field--error {
-  border-color: #d32f2f;
-}
-
-.ui-input__field--error:focus {
-  border-color: #d32f2f;
-  box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.12);
-}
-
-/* --- Сообщение об ошибке: режим "метка сверху" (обычный отступ) --- */
-.ui-input__error--top {
-  font-size: 0.7rem;
-  color: #d32f2f;
-  margin-top: 0.25rem;
-  margin-left: 0.5rem;
-  text-align: left;
-}
-
-/* --- Сообщение об ошибке: режим "метка слева" (поднято на 10px) --- */
+/* --- Сообщение об ошибке --- */
+.ui-input__error--top,
 .ui-input__error--left {
-  font-size: 0.7rem;
-  color: #d32f2f;
-  margin-top: -0.5rem;  /* поднято ближе к полю */
-  margin-left: 0.5rem;
+  font-size: $font-size-error;
   text-align: left;
 }
 
-/* --- РЕЖИМ: метка СЛЕВА от поля (используем Grid, но ошибка вне грида) --- */
+/* --- Режим "метка слева" (структура) --- */
 .ui-input--label-left {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -233,15 +195,12 @@ const hasError = computed(() => !!props.errorMessage);
   width: 100%;
 }
 
-/* --- Ошибка в режиме "слева" — на отдельной строке, под полем --- */
 .ui-input--label-left .ui-input__error--left {
   grid-row: 2;
   grid-column: 2;
-  margin-top: -0.5rem;
-  margin-left: 0.5rem;
 }
 
-/* --- Адаптив: на мобильных метка возвращается сверху --- */
+/* --- Адаптив (структурный) --- */
 @media (max-width: 550px) {
   .ui-input--label-left {
     display: flex;
@@ -252,7 +211,7 @@ const hasError = computed(() => !!props.errorMessage);
 
   .ui-input--label-left .ui-input__label {
     width: auto !important;
-    margin-bottom: 0.4rem;
+    margin-bottom: $gap-label-input;
     align-self: flex-start;
     grid-row: auto;
     grid-column: auto;
@@ -266,15 +225,78 @@ const hasError = computed(() => !!props.errorMessage);
   .ui-input--label-left .ui-input__error--left {
     grid-row: auto;
     grid-column: auto;
-    margin-top: 0.25rem; /* на мобильных возвращаем нормальный отступ */
+    margin-top: $gap-error-field;
     margin-left: 0.5rem;
   }
 }
 
-/* --- Адаптив для поля --- */
 @media (max-width: 480px) {
   .ui-input__field {
     padding: 0.75rem 1rem;
+  }
+}
+
+
+/* ====================================================
+   2. ВНЕШНИЕ СТИЛИ (берутся из темы, могут меняться)
+   ==================================================== */
+
+/* --- Метка --- */
+.ui-input__label {
+  color: $color-text-primary;
+  font-weight: 500;
+  font-size: $font-size-label;
+}
+
+/* --- Поле ввода --- */
+.ui-input__field {
+  background: $color-background;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-input;
+  color: $color-text-primary;
+
+  &:focus {
+    border-color: $color-border-focus;
+    box-shadow: 0 0 0 3px $color-primary-light;
+    background: $color-background-input;
+  }
+
+  &::placeholder {
+    color: $color-text-placeholder;
+    font-weight: 400;
+  }
+
+  &:disabled {
+    background: $color-background-input;
+  }
+}
+
+/* --- Ошибка --- */
+.ui-input__field--error {
+  border-color: $color-error;
+
+  &:focus {
+    border-color: $color-error;
+    box-shadow: 0 0 0 3px $color-error-light;
+  }
+}
+
+/* --- Сообщение об ошибке --- */
+.ui-input__error--top {
+  color: $color-error;
+  margin-top: $gap-error-field;
+  margin-left: 0.5rem;
+}
+
+.ui-input__error--left {
+  color: $color-error;
+  margin-top: -0.5rem;
+  margin-left: 0.5rem;
+}
+
+@media (max-width: 550px) {
+  .ui-input__error--left {
+    margin-top: $gap-error-field;
   }
 }
 </style>

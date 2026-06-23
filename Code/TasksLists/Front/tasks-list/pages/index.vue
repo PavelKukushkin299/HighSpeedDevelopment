@@ -1,52 +1,57 @@
-/** eslint-disable vue/no-undef-components */
 <template>
-  <div class="container">
-    <h1>Добро пожаловать в Nuxt 3!</h1>
-    <p class="test">SCSS работает!</p>
+  <div class="my-header">
+    <h1>Добро пожаловать в Nuxt 3</h1>
+    <div>
+      <p class="first">SCSS работает</p>
 
-    <div style="padding: 2rem; max-width: 400px">
-      <h2>Тест UiInput</h2>
+      <h2 class="ui-input">Test UiInput</h2>
+
       <UiInput
+        class="ui-input"
         v-model="testValue"
         title="Email"
         type="email"
         placeholder="example@mail.ru"
         error-message=""
+        label-position="left"
+        :label-width="80"
         @blur="handleBlur"
         @change="handleChange"
       />
-      <p style="margin-top: 1rem">Значение: {{ testValue }}</p>
+
+      <p>{{ testValue }}</p>
+
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-
-/*import UiInput from '@/components/atoms/UiInput.vue';*/
-/*import { ref } from 'vue';*/
+import UiInput from '~/components/atoms/UiInput.vue';
 
 const testValue = ref('');
-
 const handleBlur = () => {
   console.log('blur');
 };
-
 const handleChange = (value: string) => {
   console.log('change', value);
 };
+
 </script>
 
-<style lang="scss" scoped>
+<style scoped lang="scss">
 @use '~/assets/css/theme.scss' as *;
 
-.container {
+.my-header {
   text-align: center;
-  padding: 2rem;
 }
 
-.test {
-  color: $primary-color;
-  color: $primary-color;
-  margin-top: 1rem;
+.first {
+  color: $color-primary;
+  text-align: center;
+}
+
+.ui-input {
+  text-align: center;
+  color: black;
 }
 </style>
