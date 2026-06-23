@@ -195,7 +195,7 @@ const hasError = computed(() => !!props.errorMessage);
 
 <style scoped lang="scss">
 /* ====================================================
-   СТРУКТУРНЫЕ СТИЛИ (только позиционирование)
+   СТРУКТУРНЫЕ СТИЛИ
    ==================================================== */
 
 .ui-password {
@@ -251,7 +251,7 @@ const hasError = computed(() => !!props.errorMessage);
   opacity: 0.7;
 }
 
-/* --- Кастомный глаз (SVG встроен в шаблон) --- */
+/* --- Кастомный глаз --- */
 .ui-password__toggle {
   position: absolute;
   right: 0.75rem;
@@ -280,7 +280,12 @@ const hasError = computed(() => !!props.errorMessage);
 }
 
 /* --- Сообщение об ошибке --- */
-.ui-password__error--top,
+.ui-password__error--top {
+  text-align: left;
+  margin-top: 0.25rem;
+  margin-left: 0.5rem;
+}
+
 .ui-password__error--left {
   text-align: left;
   margin-top: -0.5rem;

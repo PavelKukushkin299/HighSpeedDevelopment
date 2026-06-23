@@ -74,7 +74,7 @@ interface Props {
   errorMessage?: string;
   labelPosition?: 'top' | 'left';
   labelWidth?: number;
-  height?: number; // высота поля в пикселях
+  height?: number;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -85,7 +85,7 @@ const props = withDefaults(defineProps<Props>(), {
   errorMessage: '',
   labelPosition: 'top',
   labelWidth: 120,
-  height: 40, // значение по умолчанию
+  height: 40,
 });
 
 interface Emits {
@@ -115,10 +115,6 @@ const hasError = computed(() => !!props.errorMessage);
 
 <style scoped lang="scss">
 @use '~/assets/css/theme.scss' as *;
-
-/* ====================================================
-   ТОЛЬКО СТРУКТУРНЫЕ СТИЛИ
-   ==================================================== */
 
 .ui-input {
   display: flex;
@@ -158,15 +154,18 @@ const hasError = computed(() => !!props.errorMessage);
   opacity: 0.7;
 }
 
-/* --- Сообщение об ошибке (поднято на 10px) --- */
-.ui-input__error--top,
-.ui-input__error--left {
+.ui-input__error--top {
   text-align: left;
-  margin-top: -0.5rem;  /* поднято на ~8-10px */
+  margin-top: $gap-error-field;
   margin-left: 0.5rem;
 }
 
-/* --- Режим "метка слева" --- */
+.ui-input__error--left {
+  text-align: left;
+  margin-top: -0.5rem;
+  margin-left: 0.5rem;
+}
+
 .ui-input--label-left {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -202,7 +201,6 @@ const hasError = computed(() => !!props.errorMessage);
   grid-column: 2;
 }
 
-/* --- Адаптив --- */
 @media (max-width: 550px) {
   .ui-input--label-left {
     display: flex;
@@ -227,12 +225,12 @@ const hasError = computed(() => !!props.errorMessage);
   .ui-input--label-left .ui-input__error--left {
     grid-row: auto;
     grid-column: auto;
-    margin-top: -0.25rem;  /* на мобильных поднимаем чуть меньше */
+    margin-top: -0.25rem;
     margin-left: 0.5rem;
   }
 }
 
 @media (max-width: 480px) {
-  /* при необходимости */
+  /* структурный адаптив для мобильных — при необходимости */
 }
 </style>

@@ -18,21 +18,80 @@
         @change="handleChange"
       />
 
-      <UiPassword
-      v-model="testValue"
-      title="Пароль"
-      placeholder="*********"
-      error-message=""
-      label-position="left"
-      :label-width="80"
-      @blur="handleBlur"
-      @change="handleChange"
+      <UiInput
+        v-model="testValue"
+        title="Email"
+        input-type="email"
+        placeholder="example@mail.ru"
+        error-message=""
+        :label-width="80"
+        @blur="handleBlur"
+        @change="handleChange"
+      />
+
+      <UiInput
+        v-model="testValue"
+        title="Email"
+        input-type="email"
+        placeholder="example@mail.ru"
+        error-message="dfdsfsdf ffsffd"
+        label-position="left"
+        :label-width="80"
+        @blur="handleBlur"
+        @change="handleChange"
+      />
+
+      <UiInput
+        v-model="testValue"
+        title="Email"
+        input-type="email"
+        placeholder="example@mail.ru"
+        error-message="dfdsfd dffssf dfsffs ffsdfd"
+        :label-width="80"
+        @blur="handleBlur"
+        @change="handleChange"
       />
 
       <UiPassword
         v-model="testValue"
         title="Пароль"
-        placeholder="UiPassword"
+        placeholder="*********"
+        error-message=""
+        label-position="left"
+        :label-width="80"
+        @blur="handleBlur"
+        @change="handleChange"
+      />
+
+      <UiPassword
+        v-model="testValue"
+        title="Пароль"
+        placeholder="*********"
+        error-message=""
+        :label-width="80"
+        @blur="handleBlur"
+        @change="handleChange"
+      />
+
+      <UiPassword
+        v-model="testValue"
+        title="Пароль"
+        placeholder="*********"
+        error-message="dfsdfdsf sdfsdfssdf"
+        label-position="left"
+        :label-width="80"
+        @blur="handleBlur"
+        @change="handleChange"
+      />
+
+      <UiPassword
+        v-model="testValue"
+        title="Пароль"
+        placeholder="*********"
+        error-message="dfsdfsdf fsdfsdfs dsfsdfsfd"
+        :label-width="80"
+        @blur="handleBlur"
+        @change="handleChange"
       />
 
       <p>{{ testValue }}</p>
