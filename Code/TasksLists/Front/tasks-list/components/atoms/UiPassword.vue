@@ -194,10 +194,6 @@ const hasError = computed(() => !!props.errorMessage);
 </script>
 
 <style scoped lang="scss">
-/* ====================================================
-   СТРУКТУРНЫЕ СТИЛИ
-   ==================================================== */
-
 .ui-password {
   display: flex;
   flex-direction: column;
@@ -237,7 +233,6 @@ const hasError = computed(() => !!props.errorMessage);
   transition: all 0.2s ease;
 }
 
-/* Скрываем нативный глаз */
 .ui-password__field::-webkit-reveal-button {
   display: none !important;
 }
@@ -251,7 +246,6 @@ const hasError = computed(() => !!props.errorMessage);
   opacity: 0.7;
 }
 
-/* --- Кастомный глаз --- */
 .ui-password__toggle {
   position: absolute;
   right: 0.75rem;
@@ -279,7 +273,6 @@ const hasError = computed(() => !!props.errorMessage);
   border-radius: 4px;
 }
 
-/* --- Сообщение об ошибке --- */
 .ui-password__error--top {
   text-align: left;
   margin-top: 0.25rem;
@@ -292,7 +285,6 @@ const hasError = computed(() => !!props.errorMessage);
   margin-left: 0.5rem;
 }
 
-/* --- Режим "метка слева" --- */
 .ui-password--label-left {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -328,7 +320,6 @@ const hasError = computed(() => !!props.errorMessage);
   grid-column: 2;
 }
 
-/* --- Адаптив --- */
 @media (max-width: 550px) {
   .ui-password--label-left {
     display: flex;
