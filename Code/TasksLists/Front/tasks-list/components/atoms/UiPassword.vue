@@ -34,7 +34,34 @@
             @mousedown.prevent="toggleVisibility"
             tabindex="-1"
           >
-            {{ showPassword ? '🙈' : '👁️' }}
+            <svg
+              v-if="showPassword"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <svg
+              v-else
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+              <line x1="1" y1="1" x2="23" y2="23" />
+            </svg>
           </button>
         </div>
       </div>
@@ -70,7 +97,34 @@
             @mousedown.prevent="toggleVisibility"
             tabindex="-1"
           >
-            {{ showPassword ? '🙈' : '👁️' }}
+            <svg
+              v-if="showPassword"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <svg
+              v-else
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+              <line x1="1" y1="1" x2="23" y2="23" />
+            </svg>
           </button>
         </div>
       </div>
@@ -105,7 +159,7 @@ const props = withDefaults(defineProps<Props>(), {
   errorMessage: '',
   labelPosition: 'top',
   labelWidth: 120,
-  height: 56,
+  height: 40,
 });
 
 interface Emits {
@@ -141,7 +195,7 @@ const hasError = computed(() => !!props.errorMessage);
 
 <style scoped lang="scss">
 /* ====================================================
-   СТРУКТУРНЫЕ СТИЛИ
+   СТРУКТУРНЫЕ СТИЛИ (только позиционирование)
    ==================================================== */
 
 .ui-password {
@@ -183,7 +237,7 @@ const hasError = computed(() => !!props.errorMessage);
   transition: all 0.2s ease;
 }
 
-/* --- СКРЫВАЕМ НАТИВНЫЙ ГЛАЗ ВО ВСЕХ БРАУЗЕРАХ --- */
+/* Скрываем нативный глаз */
 .ui-password__field::-webkit-reveal-button {
   display: none !important;
 }
@@ -197,7 +251,7 @@ const hasError = computed(() => !!props.errorMessage);
   opacity: 0.7;
 }
 
-/* --- Кастомный глаз --- */
+/* --- Кастомный глаз (SVG встроен в шаблон) --- */
 .ui-password__toggle {
   position: absolute;
   right: 0.75rem;
@@ -210,8 +264,13 @@ const hasError = computed(() => !!props.errorMessage);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
   z-index: 2;
+  color: #9aabba;
+  transition: color 0.2s ease;
+}
+
+.ui-password__toggle:hover {
+  color: #1a2c3e;
 }
 
 .ui-password__toggle:focus-visible {
