@@ -1,10 +1,6 @@
-// ~/assets/css/theme.scss
-// $primary-color: #42b983;
-
-// h1 {
-//   color: $primary-color;
-// }
-// --- Цветовая схема ---
+// ==========================================
+// ЦВЕТА
+// ==========================================
 $color-primary: #2c7a6e;
 $color-primary-hover: #23685e;
 $color-primary-light: rgba(44, 122, 110, 0.12);
@@ -22,12 +18,15 @@ $color-text-placeholder: #9aabba;
 $color-error: #d32f2f;
 $color-error-light: rgba(211, 47, 47, 0.12);
 
-// --- Размеры ---
+// ==========================================
+// РАЗМЕРЫ
+// ==========================================
 $border-radius-input: 1.2rem;
-// $padding-input: 0.9rem 1.2rem;
-$padding-input: 0.6rem 1rem;
+$padding-input: 0.9rem 1.2rem; // вернули стандартный (был 0.6rem 1rem)
 
-// --- Шрифты ---
+// ==========================================
+// ШРИФТЫ
+// ==========================================
 $font-family-base:
   system-ui,
   -apple-system,
@@ -36,9 +35,11 @@ $font-family-base:
   'Helvetica Neue',
   sans-serif;
 $font-size-input: 1rem;
-$font-size-label: 0.85rem;
+$font-size-label: 0.75rem; // было 0.85rem → как в HTML
 $font-size-error: 0.7rem;
 
-// --- Отступы ---
-$gap-label-input: 0.4rem;
+// ==========================================
+// ОТСТУПЫ
+// ==========================================
+$gap-label-input: 0.5rem; // было 0.4rem → как в HTML (margin-bottom: 0.5rem)
 $gap-error-field: 0.25rem;

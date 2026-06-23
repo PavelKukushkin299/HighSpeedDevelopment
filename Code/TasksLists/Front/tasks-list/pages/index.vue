@@ -7,16 +7,27 @@
       <h2 class="ui-input">Test UiInput</h2>
 
       <UiInput
-        class="ui-input"
         v-model="testValue"
         title="Email"
-        type="email"
+        input-type="email"
         placeholder="example@mail.ru"
-        error-message=""
+        error-message="dfdsfffsd"
         label-position="left"
         :label-width="80"
         @blur="handleBlur"
         @change="handleChange"
+      />
+
+      <UiPassword
+      class=""
+      v-model="testValue"
+      title="Пароль"
+      placeholder="*********"
+      error-message="ghfggfh"
+      label-position="left"
+      :label-width="80"
+      @blur="handleBlur"
+      @change="handleChange"
       />
 
       <p>{{ testValue }}</p>
@@ -27,6 +38,7 @@
 
 <script setup lang="ts">
 import UiInput from '~/components/atoms/UiInput.vue';
+import UiPassword from '~/components/atoms/UiPassword.vue';
 
 const testValue = ref('');
 const handleBlur = () => {
