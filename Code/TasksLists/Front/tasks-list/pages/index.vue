@@ -6,15 +6,27 @@
 
       <h2 class="ui-input">Test UiInput</h2>
 
-      <UiButton 
-        :disabled="false" 
+      <UiTextarea
+        v-model="testValue"
+        title="Описание"
+        placeholder="Подробности задачи..."
+        :height="120"
+        :min-height="100"
+        :max-height="300"
+        error-message=""
+        @blur="handleBlur"
+        @change="handleChange"
+      />
+
+      <UiButton
+        :disabled="false"
         :full-width="true"
         style="margin-bottom: 15px;"
         @click="handleClick"
       >
         Войти
       </UiButton>
-
+      
       <UiInput
         v-model="testValue"
         title="Email"
