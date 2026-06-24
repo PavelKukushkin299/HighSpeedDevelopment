@@ -6,6 +6,15 @@
 
       <h2 class="ui-input">Test UiInput</h2>
 
+      <UiButton 
+        :disabled="false" 
+        :full-width="true"
+        style="margin-bottom: 15px;"
+        @click="handleClick"
+      >
+        Войти
+      </UiButton>
+
       <UiInput
         v-model="testValue"
         title="Email"
@@ -96,6 +105,8 @@
 
       <p>{{ testValue }}</p>
 
+      
+
     </div>
   </div>
 </template>
@@ -110,6 +121,9 @@ const handleBlur = () => {
 };
 const handleChange = (value: string) => {
   console.log('change', value);
+};
+const handleClick = () => {
+  console.log('click');
 };
 
 </script>
