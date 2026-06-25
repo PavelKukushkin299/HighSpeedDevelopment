@@ -1,116 +1,95 @@
 <template>
-  <form class="auth-form" @submit.prevent="handleSubmit">
-    <!-- Поле Email -->
+  <div class="auth-form">
     <UiInput
       v-model="email"
       title="Email"
-      input-type="email"
-      placeholder="hello@example.com"
+      type="text"
+      placeholder="example@mail.ru"
       :error-message="emailError"
-      label-position="top"
+      @focus="handleInputFocus"
     />
 
-    <!-- Поле Пароль -->
     <UiPassword
       v-model="password"
       title="Пароль"
-      placeholder="••••••••"
+      placeholder="*********"
       :error-message="passwordError"
-      label-position="top"
+      :label-width="80"
+      @focus="handlePasswordFocus"
     />
 
-    <!-- Кнопка Войти -->
     <UiButton
+      :disabled="false"
       :full-width="true"
-      :disabled="loading"
-      :height="44"
-      @click="handleSubmit"
+      @click="handleButtonClick"
     >
-      {{ loading ? 'Вход...' : 'Войти' }}
+      Войти
     </UiButton>
-  </form>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-
-// --- События ---
 interface Emits {
   (e: 'submit', data: { email: string; password: string }): void;
   (e: 'cancel'): void;
 }
-
 const emit = defineEmits<Emits>();
 
-// --- Состояние ---
-const email = ref('');
-const password = ref('');
-const loading = ref(false);
-
-// --- Ошибки (ручная валидация) ---
 const emailError = ref('');
 const passwordError = ref('');
+let email = '';
+let password = '';
 
-// --- Валидация ---
-const validate = (): boolean => {
-  let isValid = true;
-
-  // Проверка Email
-  if (!email.value.trim()) {
-    emailError.value = 'Введите email';
-    isValid = false;
-  } else if (!email.value.includes('@')) {
-    emailError.value = 'Введите корректный email (должен содержать @)';
-    isValid = false;
+const validate = () => {
+  if (!email) {
+    emailError.value = 'Укажите E-mail';
+    return false;
+  } else if (!email.includes('@')) {
+    emailError.value = 'Укажите валидный E-mail';
+    return false;
   } else {
     emailError.value = '';
   }
 
-  // Проверка Пароля
-  if (!password.value.trim()) {
-    passwordError.value = 'Введите пароль';
-    isValid = false;
-  } else if (password.value.length < 3) {
-    passwordError.value = 'Пароль должен содержать минимум 3 символа';
-    isValid = false;
+  if (!password) {
+    passwordError.value = 'Укажите пароль';
+    return false;
+  } else if (password.length < 3) {
+    passwordError.value = 'Длинна пароля не может быть меньше 3-х символов';
+    return false;
   } else {
     passwordError.value = '';
   }
 
-  return isValid;
+  return true;
 };
 
-// --- Отправка формы ---
-const handleSubmit = async () => {
-  // Валидация
+const handleButtonClick = () => {
+  console.log(`email: ${email}; password: ${password}`);
+
   if (!validate()) {
     return;
   }
 
-  // Отправка
-  loading.value = true;
-  try {
-    emit('submit', {
-      email: email.value.trim(),
-      password: password.value.trim()
-    });
-  } catch (error) {
-    console.error('Ошибка авторизации:', error);
-  } finally {
-    loading.value = false;
-  }
+  emit('submit', { email: email, password: password });
+};
+
+const handleInputFocus = () => {
+  emailError.value = '';
+};
+
+const handlePasswordFocus = () => {
+  passwordError.value = '';
 };
 </script>
 
 <style scoped lang="scss">
-/* ====================================================
-   ТОЛЬКО СТРУКТУРНЫЕ СТИЛИ
-   ==================================================== */
-
+@use '~/assets/css/theme.scss' as *;
 .auth-form {
   display: flex;
   flex-direction: column;
   gap: 0;
   width: 100%;
+  
 }
 </style>

@@ -1233,8 +1233,10 @@
     "description": "Компонент UiTextarea создание",
   },
 
+  // Styles
+
   "Определение блока стиля": {
-    "prefix": "v_S_Define",
+    "prefix": "v_S_Block_Style",
     "body": [
       "<style scoped lang=\"scss\">",
       "@use '~/assets/css/theme.scss' as *;",
@@ -1247,5 +1249,22 @@
       "</style>",
     ],
     "description": "Сниппет для создания блока стилей SCSS с подключением переменных",
+  },
+
+  "Одна колонка Flex": {
+    "prefix": "v_S_Flex_Column",
+    "body": [
+      "<style scoped lang=\"scss\">",
+      "@use '~/assets/css/theme.scss' as *;",
+      ".auth-form {",
+      "  display: flex;",
+      "  flex-direction: column;",
+      "  gap: 0;",
+      "  width: 100%;",
+      "  $0",
+      "}",
+      "</style>",
+    ],
+    "description": "Стили для формы авторизации с flex колонкой",
   },
 }
