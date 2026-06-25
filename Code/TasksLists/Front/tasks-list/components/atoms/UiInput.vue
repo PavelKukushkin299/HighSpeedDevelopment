@@ -25,12 +25,13 @@
           @input="handleInput"
           @blur="handleBlur"
           @change="handleChange"
+          @focus="handleFocus"
         />
       </div>
 
-      <p v-if="errorMessage" class="ui-input__error ui-input__error--left">
+      <div v-if="errorMessage" class="ui-input__error ui-input__error--left">
         {{ errorMessage }}
-      </p>
+      </div>
     </template>
 
     <template v-else>
@@ -50,12 +51,13 @@
           @input="handleInput"
           @blur="handleBlur"
           @change="handleChange"
+          @focus="handleFocus"
         />
       </div>
 
-      <p v-if="errorMessage" class="ui-input__error ui-input__error--top">
+      <div v-if="errorMessage" class="ui-input__error ui-input__error--top">
         {{ errorMessage }}
-      </p>
+      </div>
     </template>
   </div>
 </template>
@@ -91,6 +93,7 @@ const props = withDefaults(defineProps<Props>(), {
 interface Emits {
   (e: 'update:modelValue', value: string): void;
   (e: 'blur'): void;
+  (e: 'focus'): void;
   (e: 'change', value: string): void;
 }
 
@@ -108,6 +111,10 @@ const handleBlur = () => {
 const handleChange = (event: Event) => {
   const target = event.target as HTMLInputElement;
   emit('change', target.value);
+};
+
+const handleFocus = () => {
+  emit('focus');
 };
 
 const hasError = computed(() => !!props.errorMessage);
@@ -231,6 +238,5 @@ const hasError = computed(() => !!props.errorMessage);
 }
 
 @media (max-width: 480px) {
-  /* структурный адаптив для мобильных — при необходимости */
 }
 </style>
