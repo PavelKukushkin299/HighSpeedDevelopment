@@ -26,6 +26,7 @@
             @input="handleInput"
             @blur="handleBlur"
             @change="handleChange"
+            @focus="handleFocus"
           />
           <button
             v-if="modelValue"
@@ -66,9 +67,9 @@
         </div>
       </div>
 
-      <p v-if="errorMessage" class="ui-password__error ui-password__error--left">
+      <div v-if="errorMessage" class="ui-password__error ui-password__error--left">
         {{ errorMessage }}
-      </p>
+      </div>
     </template>
 
     <template v-else>
@@ -89,6 +90,7 @@
             @input="handleInput"
             @blur="handleBlur"
             @change="handleChange"
+            @focus="handleFocus"
           />
           <button
             v-if="modelValue"
@@ -129,9 +131,9 @@
         </div>
       </div>
 
-      <p v-if="errorMessage" class="ui-password__error ui-password__error--top">
+      <div v-if="errorMessage" class="ui-password__error ui-password__error--top">
         {{ errorMessage }}
-      </p>
+      </div>
     </template>
   </div>
 </template>
@@ -166,6 +168,7 @@ interface Emits {
   (e: 'update:modelValue', value: string): void;
   (e: 'blur'): void;
   (e: 'change', value: string): void;
+  (e: 'focus'): void;
 }
 
 const emit = defineEmits<Emits>();
@@ -188,6 +191,10 @@ const handleBlur = () => {
 const handleChange = (event: Event) => {
   const target = event.target as HTMLInputElement;
   emit('change', target.value);
+};
+
+const handleFocus = () => {
+  emit('focus');
 };
 
 const hasError = computed(() => !!props.errorMessage);
