@@ -23,7 +23,7 @@
       :full-width="true"
       @click="handleButtonClick"
     >
-      Войти
+      {{ loading ? 'Вход...' : 'Войти' }}
     </UiButton>
   </div>
 </template>
@@ -37,6 +37,7 @@ const emit = defineEmits<Emits>();
 
 const emailError = ref('');
 const passwordError = ref('');
+const loading = ref(false);
 let email = '';
 let password = '';
 
@@ -71,7 +72,14 @@ const handleButtonClick = () => {
     return;
   }
 
-  emit('submit', { email: email, password: password });
+  loading.value = true;
+  try {
+    emit('submit', { email: email, password: password });
+  } catch (error) {
+    console.error('Ошибка авторизации:', error);
+  } finally {
+    loading.value = false;
+  }
 };
 
 const handleInputFocus = () => {
@@ -90,6 +98,5 @@ const handlePasswordFocus = () => {
   flex-direction: column;
   gap: 0;
   width: 100%;
-  
 }
 </style>
