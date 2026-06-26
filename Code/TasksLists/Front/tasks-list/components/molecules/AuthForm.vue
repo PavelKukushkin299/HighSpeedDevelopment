@@ -24,32 +24,11 @@
       @focus="handlePasswordFocus"
     />
 
-    <UiPassword
-      v-model="password"
-      title="Пароль"
-      placeholder="*********"
-      :error-message="passwordError"
-      label-position="top"
-      :label-width="80"
-      @focus="handlePasswordFocus"
-    />
-
-    <UiPassword
-      v-model="password"
-      title="Пароль"
-      placeholder="*********"
-      :error-message="passwordError"
-      label-position="top"
-      :label-width="80"
-      @focus="handlePasswordFocus"
-    />
-
     <!-- Кнопка Войти -->
     <UiButton
       :full-width="true"
       :disabled="loading"
       :height="44"
-      @click="handleSubmit"
     >
       {{ loading ? 'Вход...' : 'Войти' }}
     </UiButton>
