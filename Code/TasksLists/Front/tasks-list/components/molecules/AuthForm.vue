@@ -1,12 +1,27 @@
 <template>
-  <div class="auth-form">
+  <form
+    class="auth-form"
+    @submit.prevent="handleSubmit"
+  >
+    <!-- Поле Email -->
     <UiInput
       v-model="email"
       title="Email"
-      type="text"
-      placeholder="example@mail.ru"
+      input-type="email"
+      placeholder="hello@example.com"
       :error-message="emailError"
+      label-position="top"
       @focus="handleInputFocus"
+    />
+
+    <!-- Поле Пароль -->
+    <UiPassword
+      v-model="password"
+      title="Пароль"
+      placeholder="••••••••"
+      :error-message="passwordError"
+      label-position="top"
+      @focus="handlePasswordFocus"
     />
 
     <UiPassword
@@ -14,67 +29,96 @@
       title="Пароль"
       placeholder="*********"
       :error-message="passwordError"
+      label-position="top"
       :label-width="80"
       @focus="handlePasswordFocus"
     />
 
+    <UiPassword
+      v-model="password"
+      title="Пароль"
+      placeholder="*********"
+      :error-message="passwordError"
+      label-position="top"
+      :label-width="80"
+      @focus="handlePasswordFocus"
+    />
+
+    <!-- Кнопка Войти -->
     <UiButton
-      :disabled="false"
       :full-width="true"
-      @click="handleButtonClick"
+      :disabled="loading"
+      :height="44"
+      @click="handleSubmit"
     >
       {{ loading ? 'Вход...' : 'Войти' }}
     </UiButton>
-  </div>
+  </form>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
+
+// --- События ---
 interface Emits {
   (e: 'submit', data: { email: string; password: string }): void;
   (e: 'cancel'): void;
 }
+
 const emit = defineEmits<Emits>();
 
+// --- Состояние ---
+const email = ref('');
+const password = ref('');
+const loading = ref(false);
+
+// --- Ошибки (ручная валидация) ---
 const emailError = ref('');
 const passwordError = ref('');
-const loading = ref(false);
-let email = '';
-let password = '';
 
-const validate = () => {
-  if (!email) {
-    emailError.value = 'Укажите E-mail';
-    return false;
-  } else if (!email.includes('@')) {
-    emailError.value = 'Укажите валидный E-mail';
-    return false;
+// --- Валидация ---
+const validate = (): boolean => {
+  let isValid = true;
+
+  // Проверка Email
+  if (!email.value.trim()) {
+    emailError.value = 'Введите email';
+    isValid = false;
+  } else if (!email.value.includes('@')) {
+    emailError.value = 'Введите корректный email (должен содержать @)';
+    isValid = false;
   } else {
     emailError.value = '';
   }
 
-  if (!password) {
-    passwordError.value = 'Укажите пароль';
-    return false;
-  } else if (password.length < 3) {
-    passwordError.value = 'Длинна пароля не может быть меньше 3-х символов';
-    return false;
+  // Проверка Пароля
+  if (!password.value.trim()) {
+    passwordError.value = 'Введите пароль';
+    isValid = false;
+  } else if (password.value.length < 3) {
+    passwordError.value = 'Пароль должен содержать минимум 3 символа';
+    isValid = false;
   } else {
     passwordError.value = '';
   }
 
-  return true;
+  return isValid;
 };
 
-const handleButtonClick = () => {
-  console.log(`email: ${email}; password: ${password}`);
-
+// --- Отправка формы ---
+const handleSubmit = async () => {
+  // Валидация
   if (!validate()) {
     return;
   }
 
+  // Отправка
   loading.value = true;
   try {
-    emit('submit', { email: email, password: password });
+    emit('submit', {
+      email: email.value.trim(),
+      password: password.value.trim(),
+    });
   } catch (error) {
     console.error('Ошибка авторизации:', error);
   } finally {
@@ -82,17 +126,23 @@ const handleButtonClick = () => {
   }
 };
 
-const handleInputFocus = () => {
-  emailError.value = '';
+const handlePasswordFocus = () => {
+  console.log('handlePasswordFocus');
+  passwordError.value = '';
 };
 
-const handlePasswordFocus = () => {
-  passwordError.value = '';
+
+const handleInputFocus = () => {
+  console.log('handleInputFocus');
+  emailError.value = '';
 };
 </script>
 
 <style scoped lang="scss">
-@use '~/assets/css/theme.scss' as *;
+/* ====================================================
+   ТОЛЬКО СТРУКТУРНЫЕ СТИЛИ
+   ==================================================== */
+
 .auth-form {
   display: flex;
   flex-direction: column;
