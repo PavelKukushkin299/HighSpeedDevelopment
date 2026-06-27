@@ -1,5 +1,8 @@
 <template>
-  <form class="auth-form" @submit.prevent="handleSubmit">
+  <form
+    class="auth-form"
+    @submit.prevent="handleSubmit"
+  >
     <UiInput
       v-model="email"
       title="Email"
@@ -7,6 +10,8 @@
       placeholder="hello@example.com"
       :error-message="emailError"
       label-position="top"
+      ,
+      @focus="handleUiInputFocus"
     />
 
     <UiPassword
@@ -15,6 +20,7 @@
       placeholder="••••••••"
       :error-message="passwordError"
       label-position="top"
+      @focus="handleUiPasswordFocus"
     />
 
     <UiButton
@@ -73,6 +79,14 @@ const handleSubmit = async () => {
     // ✅ Успех
     console.log('✅ Авторизация успешна');
   }
+};
+
+const handleUiInputFocus = () => {
+  emailError.value = '';
+};
+
+const handleUiPasswordFocus = () => {
+  passwordError.value = '';
 };
 </script>
 
