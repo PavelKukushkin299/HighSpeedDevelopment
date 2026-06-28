@@ -1,9 +1,15 @@
 <template>
   <div class="container">
-    <h1>Добро пожаловать в Nuxt 3!</h1>
-    <p class="test">SCSS работает!</p>
+    <AuthForm>
+      
+    </AuthForm>
   </div>
 </template>
+
+<script setup lang="ts">
+import AuthForm from '~/components/molecules/AuthForm.vue';
+
+</script>
 
 <style lang="scss" scoped>
 @use "~/assets/css/theme.scss" as *;

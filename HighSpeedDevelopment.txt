@@ -66,3 +66,50 @@ Prettier x64 Mads Kristensen's
 Мои снипеты
 C:\Users\prog\Documents\Visual Studio 2022\Code Snippets\TypeScript\My Code Snippets
 C:\Users\prog\Documents\Visual Studio 2022\Code Snippets\Visual Web Developer\My HTML Snippets
+
+**********
+components/
+├── atoms/           # базовые элементы
+│   ├── UiInput.vue
+│   ├── UiPassword.vue
+│   ├── UiButton.vue
+│   └── UiTextarea.vue
+├── molecules/       # комбинации атомов
+│   ├── AuthForm.vue       ← форма авторизации (без фона)
+│   └── TaskForm.vue       ← форма создания/редактирования
+├── organisms/       # сложные блоки
+│   └── TaskList.vue       ← список задач
+└── modals/          # модальные окна (новое)
+    ├── AuthModal.vue      ← модалка авторизации
+    └── TaskModal.vue      ← модалка создания/редактирования
+
+pages/
+└── tasks.vue        ← главная страница (список + модалки)
+
+
+***********
+Команды:
+yarn lint
+
+*******************
+components: [
+    {
+      path: "~/components",
+      pathPrefix: false,
+    },
+  ],
+--
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  compatibilityDate: "2025-07-15",
+  devtools: { enabled: true },
+  css: ["~/assets/css/theme.scss"],
+  modules: ["@pinia/nuxt"],
+  components: [
+    {
+      path: "~/components",
+      pathPrefix: false,
+    },
+  ],
+});
+
