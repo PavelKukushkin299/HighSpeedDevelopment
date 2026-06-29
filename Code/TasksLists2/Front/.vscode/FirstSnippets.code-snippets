@@ -317,6 +317,36 @@
     "description": "Сниппет для создания композабла useAuth с авторизацией",
   },
 
+  // Stor
+
+  "User Store": {
+    "prefix": "v_Stor_User_Create",
+    "body": [
+      "import { defineStore } from \"pinia\";",
+      "",
+      "export const useUserStore = defineStore(\"user\", () => {",
+      "  const user = ref<{ email: string } | null>(null);",
+      "  const isAuthenticated = computed(() => !!user.value);",
+      "",
+      "  const setUser = (email: string) => {",
+      "    user.value = { email };",
+      "  };",
+      "",
+      "  const logout = () => {",
+      "    user.value = null;",
+      "  };",
+      "",
+      "  return {",
+      "    user,",
+      "    isAuthenticated,",
+      "    setUser,",
+      "    logout,",
+      "  };",
+      "});",
+    ],
+    "description": "Сниппет для создания Pinia стора пользователя",
+  },
+
   // HTML компоненты (Custom Components)
 
   "Компонент UiInput - создание": {
