@@ -13,13 +13,6 @@ import AuthForm from '~/components/molecules/AuthForm.vue';
 @use "~/assets/css/theme.scss" as *;
 
 .container {
-  text-align: center;
   padding: 2rem;
-}
-
-.test {
-  color: $primary-color;
-  color: $primary-color;
-  margin-top: 1rem;
 }
 </style>
