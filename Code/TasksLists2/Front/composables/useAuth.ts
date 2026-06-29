@@ -13,7 +13,7 @@ export const useAuth = () => {
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
     // Моковая проверка
-    if ((password as string).length < 3) {
+    if ((password as string).length < 5) {
       throw new Error("Пароль слишком короткий");
     }
 

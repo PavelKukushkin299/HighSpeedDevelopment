@@ -19,11 +19,11 @@
   />
 
   <UiButton
-    :disabled="false"
+    :disabled="loading"
     :full-width="true"
     @click="handleButtonSubmitClick"
   >
-    Войти
+    {{ !loading ? "Войти" : "Вход..." }}
   </UiButton>
 </template>
 
@@ -31,19 +31,21 @@
 import UiInput from "@/components/atoms/UiInput.vue";
 import UiPassword from "@/components/atoms/UiPassword.vue";
 import UiButton from "@/components/atoms/UiButton.vue";
+import { useAuth } from "@/composables/useAuth";
 
 const email = ref("");
 const password = ref("");
 const inputErrorMessage = ref("");
 const passwordErrorMessage = ref("");
+const { loading, error, login } = useAuth();
 
-const validate = () => {
+const validate = () : boolean => {
   let result = true;
 
   if (!email) {
     inputErrorMessage.value = "E-mail neded.";
     result = false;
-  } else if (!email.value.includes('@')) {
+  } else if (!email.value.includes("@")) {
     inputErrorMessage.value = "E-mail no valid.";
     result = false;
   }
@@ -67,12 +69,16 @@ const handlePasswordFocus = () => {
   passwordErrorMessage.value = "";
 };
 
-const handleButtonSubmitClick = () => {
+const handleButtonSubmitClick = async () => {
   console.log(`email: ${email.value}; password ${password.value}`);
 
-  if (!validate()){
+  if (!validate()) {
     return;
   }
 
+  await login(email.value.trim(), password.value.trim());
+  if (error.value) {
+    alert(error.value);
+  }
 };
 </script>

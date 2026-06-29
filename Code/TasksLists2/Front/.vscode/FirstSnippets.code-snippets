@@ -1353,4 +1353,19 @@
     ],
     "description": "Стили для формы авторизации с flex колонкой",
   },
+
+  "Простой хидер": {
+    "prefix": "v_S_Simple_Header",
+    "body": [
+      ".app-header {",
+      "  display: flex;",
+      "  justify-content: space-between;",
+      "  padding: 1rem 2rem;",
+      "  background: #fff;",
+      "  border-bottom: 1px solid #e9edf2;",
+      "  font-weight: bold;",
+      "}",
+    ],
+    "description": "Стили для простого хедера приложения",
+  },
 }
