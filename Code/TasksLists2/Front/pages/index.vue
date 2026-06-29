@@ -1,8 +1,6 @@
 <template>
   <div class="container">
-    <AuthForm>
-      
-    </AuthForm>
+    <AuthForm/>
   </div>
 </template>
 
