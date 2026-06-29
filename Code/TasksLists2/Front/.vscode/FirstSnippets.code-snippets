@@ -211,7 +211,7 @@
   // Type Script
 
   "Определение интерфейса Type Script": {
-    "prefix": "v_Ts_Interface Define",
+    "prefix": "v_Ts_Interface_Define",
     "body": [
       "interface MyType {",
       "  value1: string | number;",
@@ -235,6 +235,48 @@
       "};",
     ],
     "description": "Определение интерфейса Type Script и пример его использования",
+  },
+
+  // Composables
+
+  "Композабл useAsyncRequest создание": {
+    "prefix": "v_Comp_useAsyncReq_Create",
+    "body": [
+      "type AsyncCallback<T> = (...params: unknown[]) => Promise<T>;",
+      "",
+      "export const useAsyncRequest = <T>(cb: AsyncCallback<T>) => {",
+      "  const loading: Ref<boolean> = ref(false);",
+      "  const error: Ref<unknown | null> = ref(null);",
+      "",
+      "  const load = async (...params: unknown[]): Promise<T | null> => {",
+      "    resetError();",
+      "",
+      "    try {",
+      "      loading.value = true;",
+      "",
+      "      return await cb(...params);",
+      "    } catch (e: unknown) {",
+      "      error.value = e;",
+      "",
+      "      return null;",
+      "    } finally {",
+      "      loading.value = false;",
+      "    }",
+      "  };",
+      "",
+      "  const resetError = () => {",
+      "    error.value = null;",
+      "  };",
+      "",
+      "  return {",
+      "    loading,",
+      "    error,",
+      "    load,",
+      "    resetError,",
+      "  };",
+      "};",
+    ],
+    "description": "Сниппет для создания композабла useAsyncRequest",
   },
 
   // HTML компоненты (Custom Components)
