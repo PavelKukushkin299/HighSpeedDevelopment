@@ -135,7 +135,6 @@ const hasError = computed(() => !!props.errorMessage);
 
 .ui-input__label {
   display: block;
-  //margin-bottom: $gap-label-input;
   text-align: left;
   word-wrap: break-word;
   hyphens: auto;
@@ -163,7 +162,6 @@ const hasError = computed(() => !!props.errorMessage);
 
 .ui-input__error--top {
   text-align: left;
-  //margin-top: $gap-error-field;
   margin-left: 0.5rem;
 }
 
@@ -218,7 +216,6 @@ const hasError = computed(() => !!props.errorMessage);
 
   .ui-input--label-left .ui-input__label {
     width: auto !important;
-    //margin-bottom: $gap-label-input;
     align-self: flex-start;
     grid-row: auto;
     grid-column: auto;
