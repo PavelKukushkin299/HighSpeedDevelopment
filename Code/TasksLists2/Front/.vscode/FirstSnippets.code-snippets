@@ -237,6 +237,12 @@
     "description": "Определение интерфейса Type Script и пример его использования",
   },
 
+  "Тип асинхронного колбэка": {
+    "prefix": "v_Ts_Async_Callback_Type",
+    "body": ["type AsyncCallback<T> = (...params: unknown[]) => Promise<T>;"],
+    "description": "Тип для асинхронной функции-колбэка",
+  },
+
   // Composables
 
   "Композабл useAsyncRequest создание": {
