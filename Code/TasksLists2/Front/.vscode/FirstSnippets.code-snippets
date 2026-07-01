@@ -292,6 +292,12 @@
     "description": "Фабрика на стрелочных функциях для создания обработчика клика",
   },
 
+  "Асинхронная задержка": {
+    "prefix": "v_Ts_Async_Delay",
+    "body": ["await new Promise((resolve) => setTimeout(resolve, ${1:1500}));"],
+    "description": "Сниппет для искусственной задержки (sleep) в асинхронном коде",
+  },
+
   "Примеры TypeScript функций": {
     "prefix": "v_Ts_All_Functions",
     "body": [
