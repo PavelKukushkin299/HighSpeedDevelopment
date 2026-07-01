@@ -208,6 +208,12 @@
     "description": "Фрагмент кода для обработчика события",
   },
 
+  "Блок объявления скрипта": {
+    "prefix": "v_C_Script_Block",
+    "body": ["<script setup lang=\"ts\">", "", "</script>"],
+    "description": "Vue 3 script setup с TypeScript",
+  },
+
   // Type Script
 
   "Определение интерфейса Type Script": {

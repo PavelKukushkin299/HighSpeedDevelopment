@@ -122,5 +122,10 @@ export default defineNuxtConfig({
 6) Добавить в сниппеты и шаблон проекта композабл useAsyncRequest.ts +
 7) Добавить в сниппеты композабл useAuth.ts +
 8) Добавить в сниппеты стор user.ts +
- 
 
+***********
+sk-9b2b9c9f8b0b474c85470c4a9a332577
+sk-9b2b9c9f8b0b474c85470c4a9a332577
+-----
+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
+ qwen/qwen3-coder:free
