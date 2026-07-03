@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Редактирование задачи — EditTask</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #eef2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        /* карточка редактирования */
+        .edit-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem 1.75rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05), 0 4px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e9edf2;
+        }
+
+        /* заголовок */
+        .edit-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #1a2c3e;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .edit-subhead {
+            font-size: 0.85rem;
+            color: #6c8196;
+            margin-bottom: 2rem;
+            border-left: 3px solid #2c7a6e;
+            padding-left: 0.75rem;
+        }
+
+        /* поля ввода */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #3e5a6b;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-field {
+            width: 100%;
+            background: #f9fbfd;
+            border: 1px solid #dce3e9;
+            border-radius: 1rem;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            color: #1e2f3c;
+            transition: all 0.2s;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            border-color: #2c7a6e;
+            box-shadow: 0 0 0 3px rgba(44, 122, 110, 0.12);
+            background: #ffffff;
+        }
+
+        .input-field::placeholder {
+            color: #9aabba;
+            font-weight: 400;
+        }
+
+        /* текстовое поле (описание) */
+        textarea.input-field {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        /* группа кнопок */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-save {
+            flex: 1;
+            background: #2c7a6e;
+            border: none;
+            border-radius: 2rem;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            box-shadow: 0 2px 6px rgba(44, 122, 110, 0.2);
+        }
+
+        .btn-save:hover {
+            background: #23685e;
+            transform: scale(0.98);
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: #f0f2f5;
+            border: 1px solid #e0e5ea;
+            border-radius: 2rem;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #5b6f82;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-cancel:hover {
+            background: #e6e9ef;
+            border-color: #cbd5e1;
+        }
+
+        /* адаптивность */
+        @media (max-width: 550px) {
+            body {
+                padding: 1rem;
+            }
+            .edit-card {
+                padding: 1.5rem;
+            }
+            .edit-title {
+                font-size: 1.5rem;
+            }
+            .button-group {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            .btn-save, .btn-cancel {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="edit-card">
+        <h1 class="edit-title">Редактирование</h1>
+        <div class="edit-subhead">Измените данные задачи</div>
+
+        <div class="input-group">
+            <label class="input-label">Задача</label>
+            <input type="text" class="input-field" id="taskName" value="Изучить Vue Nuxt">
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">Описание</label>
+            <textarea class="input-field" id="taskDescription">Понять основы, настроить проект и сделать первый компонент</textarea>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-save" id="saveBtn">Изменить</button>
+            <button class="btn-cancel" id="cancelBtn">Отменить</button>
+        </div>
+    </div>
+
+    <script>
+        // Эмуляция редактирования задачи (без бэкенда)
+        const saveBtn = document.getElementById('saveBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const taskNameInput = document.getElementById('taskName');
+        const taskDescInput = document.getElementById('taskDescription');
+
+        // Исходные данные (для отслеживания изменений)
+        const originalData = {
+            name: taskNameInput.value.trim(),
+            description: taskDescInput.value.trim()
+        };
+
+        // Функция получения текущих данных из формы
+        function getCurrentData() {
+            return {
+                name: taskNameInput.value.trim(),
+                description: taskDescInput.value.trim()
+            };
+        }
+
+        // Проверка, были ли изменения
+        function hasChanges() {
+            const current = getCurrentData();
+            return current.name !== originalData.name || current.description !== originalData.description;
+        }
+
+        // Валидация
+        function validateForm(data) {
+            if (!data.name) {
+                alert('Пожалуйста, укажите название задачи');
+                taskNameInput.focus();
+                return false;
+            }
+            return true;
+        }
+
+        // Сохранение изменений
+        function handleSave() {
+            const currentData = getCurrentData();
+            
+            if (!validateForm(currentData)) {
+                return;
+            }
+
+            if (!hasChanges()) {
+                alert('Нет изменений. Задача осталась без изменений.');
+                return;
+            }
+
+            // Эмуляция успешного обновления
+            const updatedTask = {
+                id: 123, // ID существующей задачи
+                ...currentData
+            };
+            
+            console.log('Обновлена задача:', updatedTask);
+            alert(`✅ Задача "${currentData.name}" обновлена!\n\n(В реальном приложении данные ушли бы на бэкенд)`);
+        }
+
+        // Отмена редактирования
+        function handleCancel() {
+            if (hasChanges()) {
+                const confirmCancel = confirm('У вас есть несохранённые изменения. Отменить редактирование? Все изменения будут потеряны.');
+                if (!confirmCancel) return;
+            }
+            
+            alert('❌ Редактирование отменено\n(В реальном приложении произошёл бы возврат к списку задач)');
+            // Здесь могла бы быть навигация на список
+        }
+
+        // Обработчики
+        saveBtn.addEventListener('click', handleSave);
+        cancelBtn.addEventListener('click', handleCancel);
+
+        // Enter в поле "Задача" переводит на описание
+        taskNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                taskDescInput.focus();
+            }
+        });
+    </script>
+</body>
+</html>

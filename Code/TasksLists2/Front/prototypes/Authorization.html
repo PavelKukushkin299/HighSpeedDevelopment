@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Авторизация — Светлая тема</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #eef2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        /* карточка по центру — мягкая тень, светлый фон */
+        .auth-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 2rem 1.75rem;
+            border-radius: 2rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05), 0 4px 8px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease;
+            border: 1px solid #e9edf2;
+        }
+
+        /* заголовок */
+        .auth-title {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: #1a2c3e;
+            margin-bottom: 0.25rem;
+        }
+
+        .subhead {
+            font-size: 0.85rem;
+            color: #5b6f82;
+            margin-bottom: 2rem;
+            border-left: 3px solid #2c7a6e;
+            padding-left: 0.75rem;
+        }
+
+        /* поля ввода */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #3e5a6b;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-field {
+            width: 100%;
+            background: #f9fbfd;
+            border: 1px solid #dce3e9;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            color: #1e2f3c;
+            transition: all 0.2s;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            border-color: #2c7a6e;
+            box-shadow: 0 0 0 3px rgba(44, 122, 110, 0.12);
+            background: #ffffff;
+        }
+
+        .input-field::placeholder {
+            color: #9aabba;
+            font-weight: 400;
+        }
+
+        /* кнопка — синий акцент, без жёлтого/красного */
+        .btn-login {
+            width: 100%;
+            background: #2c7a6e;
+            border: none;
+            border-radius: 2rem;
+            padding: 0.9rem 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 8px rgba(44, 122, 110, 0.15);
+        }
+
+        .btn-login:hover {
+            background: #23685e;
+            transform: scale(0.98);
+            box-shadow: 0 2px 6px rgba(44, 122, 110, 0.2);
+        }
+
+        /* дополнительный текст */
+        .demo-hint {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #8f9eac;
+            border-top: 1px solid #e6eaef;
+            padding-top: 1.5rem;
+        }
+
+        /* адаптив */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 1.75rem 1.25rem;
+                border-radius: 1.5rem;
+            }
+            .auth-title {
+                font-size: 1.6rem;
+            }
+            .input-field {
+                padding: 0.75rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="auth-title">Добро пожаловать</div>
+        <div class="subhead">Войдите, чтобы продолжить</div>
+
+        <div class="input-group">
+            <label class="input-label">Email</label>
+            <input type="email" class="input-field" placeholder="hello@example.com" autocomplete="email">
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">Пароль</label>
+            <input type="password" class="input-field" placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <button class="btn-login" id="loginBtn">Войти</button>
+        <div class="demo-hint">
+            ✨ Прототип — светлая тема (без жёлтого/красного)
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('loginBtn');
+        if (btn) {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const emailInput = document.querySelector('input[type="email"]');
+                const passwordInput = document.querySelector('input[type="password"]');
+                
+                let message = '🔵 Кнопка "Войти" (демо)\n';
+                message += `Email: ${emailInput.value || 'не заполнено'}\n`;
+                message += `Пароль: ${passwordInput.value ? '••••••' : 'не заполнено'}`;
+                alert(message);
+            });
+        }
+    </script>
+</body>
+</html>
