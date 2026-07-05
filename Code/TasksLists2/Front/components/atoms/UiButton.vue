@@ -36,33 +36,43 @@ const handleClick = (event: MouseEvent) => {
 </script>
 
 <style scoped lang="scss">
+@use '~/assets/css/theme.scss' as *;
+
 .ui-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 1.5rem;
-  border: 1px solid currentColor;
-  background: transparent;
+  width: 100%;
+  background: $button-bg;
+  border: none;
+  border-radius: $button-border-radius;
+  padding: $button-padding 0;
+  font-size: $button-font-size;
+  font-weight: $button-font-weight;
+  color: white;
   cursor: pointer;
-  outline: none;
-  user-select: none;
-  white-space: nowrap;
-  box-sizing: border-box;
+  transition: 0.2s;
   font-family: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-  color: inherit;
-  text-decoration: none;
+  letter-spacing: 0.3px;
+  box-shadow: $button-shadow;
+  user-select: none;
+  box-sizing: border-box;
 }
 
-.ui-button--full-width {
-  display: flex;
-  width: 100%;
+.ui-button:hover:not(:disabled) {
+  background: $button-hover-bg;
+  transform: scale(0.98);
+  box-shadow: $button-hover-shadow;
 }
 
 .ui-button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
   pointer-events: none;
+}
+
+.ui-button--full-width {
+  display: flex;
+  width: 100%;
 }
 </style>

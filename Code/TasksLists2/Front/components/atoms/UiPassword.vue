@@ -201,6 +201,8 @@ const hasError = computed(() => !!props.errorMessage);
 </script>
 
 <style scoped lang="scss">
+@use '~/assets/css/theme.scss' as *;
+
 .ui-password {
   display: flex;
   flex-direction: column;
@@ -213,7 +215,12 @@ const hasError = computed(() => !!props.errorMessage);
 
 .ui-password__label {
   display: block;
-  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #3e5a6b;
+  margin-bottom: 0.5rem;
   text-align: left;
   word-wrap: break-word;
   hyphens: auto;
@@ -237,7 +244,39 @@ const hasError = computed(() => !!props.errorMessage);
   padding-right: 3rem;
   outline: none;
   box-sizing: border-box;
-  transition: all 0.2s ease;
+  transition: $transition;
+  background: $input-bg;
+  border: 1px solid $input-border;
+  border-radius: $input-border-radius;
+  padding: $input-padding;
+  font-size: $input-font-size;
+  color: #1e2f3c;
+  font-family: inherit;
+}
+
+.ui-password__field:focus {
+  border-color: $input-focus-border;
+  box-shadow: $input-focus-shadow;
+  background: #ffffff;
+}
+
+.ui-password__field::placeholder {
+  color: $input-placeholder-color;
+  font-weight: 400;
+}
+
+.ui-password__field:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ui-password__field--error {
+  border-color: #dc2626;
+}
+
+.ui-password__field--error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
 }
 
 .ui-password__field::-webkit-reveal-button {
@@ -246,11 +285,6 @@ const hasError = computed(() => !!props.errorMessage);
 
 .ui-password__field::-ms-reveal {
   display: none !important;
-}
-
-.ui-password__field:disabled {
-  cursor: not-allowed;
-  opacity: 0.7;
 }
 
 .ui-password__toggle {
@@ -275,7 +309,7 @@ const hasError = computed(() => !!props.errorMessage);
 }
 
 .ui-password__toggle:focus-visible {
-  outline: 2px solid #2c7a6e;
+  outline: 2px solid $primary-color;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -284,12 +318,16 @@ const hasError = computed(() => !!props.errorMessage);
   text-align: left;
   margin-top: 0.25rem;
   margin-left: 0.5rem;
+  color: #dc2626;
+  font-size: 0.8rem;
 }
 
 .ui-password__error--left {
   text-align: left;
   margin-top: -0.5rem;
   margin-left: 0.5rem;
+  color: #dc2626;
+  font-size: 0.8rem;
 }
 
 .ui-password--label-left {
@@ -302,9 +340,6 @@ const hasError = computed(() => !!props.errorMessage);
 .ui-password--label-left .ui-password__label {
   margin-bottom: 0;
   padding-top: 0;
-  text-align: left;
-  word-wrap: break-word;
-  hyphens: auto;
   align-self: center;
   grid-row: 1;
   grid-column: 1;

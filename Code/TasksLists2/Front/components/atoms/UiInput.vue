@@ -135,6 +135,12 @@ const hasError = computed(() => !!props.errorMessage);
 
 .ui-input__label {
   display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #3e5a6b;
+  margin-bottom: 0.5rem;
   text-align: left;
   word-wrap: break-word;
   hyphens: auto;
@@ -152,7 +158,25 @@ const hasError = computed(() => !!props.errorMessage);
   max-width: 100%;
   outline: none;
   box-sizing: border-box;
-  transition: all 0.2s ease;
+  transition: $transition;
+  background: $input-bg;
+  border: 1px solid $input-border;
+  border-radius: $input-border-radius;
+  padding: $input-padding;
+  font-size: $input-font-size;
+  color: #1e2f3c;
+  font-family: inherit;
+}
+
+.ui-input__field:focus {
+  border-color: $input-focus-border;
+  box-shadow: $input-focus-shadow;
+  background: #ffffff;
+}
+
+.ui-input__field::placeholder {
+  color: $input-placeholder-color;
+  font-weight: 400;
 }
 
 .ui-input__field:disabled {
@@ -160,15 +184,28 @@ const hasError = computed(() => !!props.errorMessage);
   opacity: 0.7;
 }
 
+.ui-input__field--error {
+  border-color: #dc2626;
+}
+
+.ui-input__field--error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
 .ui-input__error--top {
   text-align: left;
   margin-left: 0.5rem;
+  color: #dc2626;
+  font-size: 0.8rem;
 }
 
 .ui-input__error--left {
   text-align: left;
   margin-top: -0.5rem;
   margin-left: 0.5rem;
+  color: #dc2626;
+  font-size: 0.8rem;
 }
 
 .ui-input--label-left {
@@ -181,9 +218,6 @@ const hasError = computed(() => !!props.errorMessage);
 .ui-input--label-left .ui-input__label {
   margin-bottom: 0;
   padding-top: 0;
-  text-align: left;
-  word-wrap: break-word;
-  hyphens: auto;
   align-self: center;
   grid-row: 1;
   grid-column: 1;
@@ -232,8 +266,5 @@ const hasError = computed(() => !!props.errorMessage);
     margin-top: -0.25rem;
     margin-left: 0.5rem;
   }
-}
-
-@media (max-width: 480px) {
 }
 </style>
